@@ -117,7 +117,7 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
   .wrap { max-width: none; padding: 0; }
   main { padding: 0; }
   h1, h2, h3, h4, .meta { break-after: avoid; }
-  li, img, tr { break-inside: avoid; }
+  li, img, tr, .cv-jobs ul { break-inside: avoid; }
 
   .cv { grid-template-columns: 2.1fr 1fr; gap: 6mm 9mm; line-height: 1.36; }
   .cv-head { grid-template-columns: 24mm 1fr; gap: 6mm; padding-bottom: 5mm; border-bottom: 1px solid var(--line); }
