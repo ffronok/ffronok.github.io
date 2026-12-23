@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang }}">
+<html lang="{{ page.lang | default: site.lang }}" data-style="{{ site.data.themes[site.default_theme].style | default: 'plain' }}">
 <head>
 {% include head.html %}
 </head>
-<body>
+<body{% if page.url == '/' %} class="home"{% endif %}>
 <a class="skip" href="#content">Skip to content</a>
 {% include header.html %}
 <main id="content" class="wrap">

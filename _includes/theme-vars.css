@@ -1,0 +1,23 @@
+{%- assign t = include.theme -%}
+{%- assign heading = site.data.fonts | where: "name", t.heading_font | first -%}
+{%- assign body = site.data.fonts | where: "name", t.body_font | first -%}
+  color-scheme: {{ t.mode }};
+  --background: {{ t.background }};
+  --backdrop: {{ t.backdrop | default: t.background }};
+  --background-image: {% if t.background_image %}url("{{ t.background_image | relative_url }}"){% else %}none{% endif %};
+  --text: {{ t.text }};
+  --muted: {{ t.muted }};
+  --line: {{ t.line }};
+  --soft: {{ t.soft | default: "color-mix(in srgb, var(--background) 94%, var(--text))" }};
+  --accent: {{ t.accent }};
+  --accent-end: {{ t.accent_end | default: t.accent }};
+  --on-accent: {{ t.on_accent | default: t.background }};
+  --heading-font: "{{ t.heading_font }}", {{ heading.fallback | default: "system-ui, sans-serif" }};
+  --body-font: "{{ t.body_font }}", {{ body.fallback | default: "system-ui, sans-serif" }};
+  --corners: {{ t.corners | default: "0px" }};
+  --text-size: {{ t.text_size | default: 1 }};
+{%- for i in (0..3) %}
+  --glow-{{ i | plus: 1 }}: {{ t.glow[i] | default: "transparent" }};
+{%- endfor %}
+{%- comment %} Lighter text is harder to read over the glow, so Home uses a stronger shade. {%- endcomment %}
+  --muted-on-glow: {% if t.glow %}color-mix(in srgb, var(--text) 85%, var(--background)){% else %}{{ t.muted }}{% endif %};

@@ -5,4 +5,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/favicons/apple-touch-icon.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicons/favicon-32x32.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/img/favicons/favicon-16x16.png' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% assign v = site.time | date: '%s' -%}
+<link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}?v={{ v }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ v }}">
+<link rel="stylesheet" href="{{ '/assets/css/retro.css' | relative_url }}?v={{ v }}" media="screen">
+<meta name="theme-color" content="{{ site.data.themes[site.default_theme].background }}">
+{% include theme-script.html %}

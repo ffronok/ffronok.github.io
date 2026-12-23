@@ -1,6 +1,10 @@
 ---
 layout: default
 ---
-<h1>{{ site.short_name }}</h1>
-<h2>Latest articles</h2>
-{% include post-list.html posts=site.posts limit=3 %}
+<div class="window" data-title="Welcome">
+  <h1>{{ site.short_name }}</h1>
+</div>
+<section class="window">
+  <h2>Latest articles</h2>
+  {% include post-list.html posts=site.posts limit=3 %}
+</section>

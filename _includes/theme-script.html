@@ -1,0 +1,52 @@
+{%- comment -%} Runs before the page appears, so the saved theme never flashes. {%- endcomment -%}
+<script>
+(function () {
+  var themes = { {%- for t in site.data.themes %}{{ t[0] | jsonify }}: { style: {{ t[1].style | default: "plain" | jsonify }}, mode: {{ t[1].mode | jsonify }}, color: {{ t[1].background | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor -%} };
+  var normal = {{ site.default_theme | jsonify }}, dark = {{ site.dark_theme | jsonify }}, root = document.documentElement;
+  var known = function (id) { return Object.prototype.hasOwnProperty.call(themes, id); };
+
+  function saved() {
+    try { return localStorage.getItem('theme'); } catch (e) { return null; }
+  }
+  function current() {
+    var id = saved();
+    if (known(id)) return id;
+    return known(dark) && matchMedia('(prefers-color-scheme: dark)').matches ? dark : normal;
+  }
+  function apply(id) {
+    root.dataset.theme = id;
+    root.dataset.style = themes[id].style;
+    document.querySelector('meta[name="theme-color"]').content = themes[id].color;
+    var menu = document.getElementById('theme-menu');
+    if (menu) menu.value = id;
+    tellComments();
+  }
+  function commentTheme() { return themes[root.dataset.theme].mode === 'dark' ? 'transparent_dark' : 'light'; }
+  function tellComments() {
+    var frame = document.querySelector('iframe.giscus-frame');
+    if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: commentTheme() } } }, 'https://giscus.app');
+  }
+
+  window.siteTheme = {
+    list: Object.keys(themes),
+    refresh: function () { apply(current()); },
+    set: function (id) {
+      if (!known(id)) return false;
+      try { localStorage.setItem('theme', id); } catch (e) {}
+      apply(id);
+      return true;
+    }
+  };
+
+  apply(current());
+  // Keep the theme right after the Back button, and in other open tabs.
+  addEventListener('pageshow', function (e) { if (e.persisted) apply(current()); });
+  addEventListener('storage', function (e) { if (e.key === 'theme') apply(current()); });
+  // The comment box says hello once it has loaded. Answer with the theme.
+  addEventListener('message', function hello(e) {
+    if (e.origin !== 'https://giscus.app') return;
+    removeEventListener('message', hello);
+    tellComments();
+  });
+})();
+</script>

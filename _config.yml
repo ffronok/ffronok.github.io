@@ -16,6 +16,12 @@ social:
     - https://www.linkedin.com/in/ffronok/
     - https://github.com/ffronok
 
+# ------------------------------------------------------------------ Themes
+# Names of files in _data/themes/, without .yml
+default_theme: clean-white
+dark_theme: dark # for new visitors whose device is in dark mode. Leave empty to turn off
+print_theme: clean-white
+
 # ------------------------------------------------- How the site is built
 # You shouldn't need to change anything below this line.
 include: [_pages]

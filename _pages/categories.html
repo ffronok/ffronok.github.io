@@ -3,6 +3,7 @@ title: Categories
 layout: default
 section: /blog/
 ---
+<section class="window" data-title="Categories">
 <h1>Categories</h1>
 <ul class="tags">
   {%- assign groups = site.categories | sort %}
@@ -10,3 +11,4 @@ section: /blog/
   <li><a href="{{ group[0] | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ group[0] }} ({{ group[1].size }})</a></li>
   {%- endfor %}
 </ul>
+</section>

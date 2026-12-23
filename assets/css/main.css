@@ -1,24 +1,12 @@
-/* Every color, font and corner comes from these settings, so a theme only has to change them. */
-:root {
-  --background: #fff;
-  --text: #17150f;
-  --muted: #5b5f69;
-  --line: #dfe1e6;
-  --soft: #f3f4f7;
-  --accent: #1f3fae;
-  --on-accent: #fff;
-  --heading-font: system-ui, sans-serif;
-  --body-font: system-ui, sans-serif;
-  --code-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --corners: 8px;
-}
+/* Colors, fonts and corners come from the chosen theme (see themes.css). Don't write fixed colors here. */
+:root { --code-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 * { box-sizing: border-box; }
-html { background: var(--background); -webkit-text-size-adjust: 100%; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--text); font: 17px/1.6 var(--body-font); }
+html { background: var(--backdrop) var(--background-image) center / cover fixed; font-size: calc(106.25% * var(--text-size)); -webkit-text-size-adjust: 100%; }
+body { position: relative; margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--text); font: 1rem/1.6 var(--body-font); }
 h1, h2, h3, h4 { font-family: var(--heading-font); line-height: 1.2; text-wrap: balance; margin: 0; overflow-wrap: break-word; }
-h1 { font-size: clamp(2rem, 5vw, 2.7rem); letter-spacing: -.02em; }
-h2 { font-size: 1.45rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.55rem); letter-spacing: -.03em; }
+h2 { font-size: 1.4rem; letter-spacing: -.01em; }
 h3 { font-size: 1.15rem; }
 a { color: var(--accent); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
@@ -38,8 +26,21 @@ main:focus { outline: 0; }
 .site-header a { color: inherit; }
 .site-header a:hover, .site-footer a:hover, .site-header nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .site-name, .site-header nav [aria-current] { font-weight: 700; }
+.site-header nav { margin-inline-start: auto; }
+.theme-menu { display: flex; align-items: center; gap: 8px; }
+.theme-menu label { color: var(--muted); font-size: .88rem; }
+.theme-menu select { min-height: 44px; max-width: 100%; padding: 4px 8px; color: var(--text); background: var(--background); border: 1px solid var(--muted); border-radius: var(--corners); font: inherit; font-size: max(16px, .88rem); }
+html:not([data-theme]) .theme-menu { display: none; } /* needs JavaScript */
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .site-footer p { margin: 0; }
+
+.window + .window { margin-top: 56px; }
+
+/* Soft color glow behind the top of Home */
+.home { --muted: var(--muted-on-glow); }
+.home::before { content: ""; position: absolute; inset: 0 0 auto; height: min(860px, 100%); z-index: -1; pointer-events: none;
+  background: radial-gradient(46% 62% at 8% 12%, var(--glow-1), transparent), radial-gradient(40% 58% at 88% 6%, var(--glow-2), transparent), radial-gradient(36% 48% at 62% 48%, var(--glow-3), transparent), radial-gradient(46% 50% at 22% 74%, var(--glow-4), transparent);
+  -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
 
 /* Lists of articles and topics */
 .post-list { margin-top: 20px; }
@@ -71,6 +72,15 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 @media (max-width: 600px) {
   .wrap { padding-inline: 18px; }
   main { padding-block: 28px 48px; }
+  .site-header nav { order: 1; width: 100%; }
+  .site-header .wrap { gap: 0 10px; }
+  .theme-menu select { padding-inline: 6px 2px; }
   .site-header ul { gap: 0 18px; }
+  .theme-menu label { position: absolute; clip-path: inset(50%); }
+  .home::before { background: radial-gradient(95% 40% at 0 8%, var(--glow-1), transparent), radial-gradient(90% 38% at 100% 4%, var(--glow-2), transparent), radial-gradient(90% 34% at 90% 48%, var(--glow-3), transparent), radial-gradient(95% 36% at 0 72%, var(--glow-4), transparent); }
   .post-list li { flex-direction: column; gap: 2px; }
+}
+
+@media print {
+  .site-header nav, .theme-menu, .site-footer, .skip, .home::before { display: none; }
 }

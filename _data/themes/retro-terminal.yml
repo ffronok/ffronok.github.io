@@ -1,0 +1,15 @@
+name: Retro terminal
+order: 3
+mode: dark
+style: terminal
+background: "#07110a"
+text: "#8dffa8"
+muted: "#5fc57c"
+line: "#235c35"
+accent: "#5dff88"
+heading_font: VT323
+body_font: VT323
+corners: 0px
+text_size: 1.22
+soft: "#0d2114"
+on_accent: "#07110a"

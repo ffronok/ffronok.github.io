@@ -1,0 +1,14 @@
+{%- capture sorted -%}
+{%- for t in site.data.themes %}{{ t[1].order | default: 99 | plus: 1000 }}|{{ t[0] }}{% unless forloop.last %},{% endunless %}{% endfor -%}
+{%- endcapture -%}
+{%- assign sorted = sorted | split: "," | sort -%}
+<div class="theme-menu">
+  <label for="theme-menu">Theme</label>
+  <select id="theme-menu" autocomplete="off" onchange="siteTheme.set(this.value)">
+    {%- for item in sorted %}
+    {%- assign id = item | split: "|" | last %}
+    <option value="{{ id }}">{{ site.data.themes[id].name | escape }}</option>
+    {%- endfor %}
+  </select>
+  <script>siteTheme.refresh();</script>
+</div>

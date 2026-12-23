@@ -1,0 +1,39 @@
+/* Extra looks for themes with "style: terminal" or "style: desktop". Not used in print. */
+
+/* ---------- Terminal: scan lines, text frames and a blinking cursor ---------- */
+[data-style="terminal"] { background-image: repeating-linear-gradient(transparent 0 2px, color-mix(in srgb, var(--accent) 4%, transparent) 2px 4px); }
+[data-style="terminal"] body { font-synthesis: none; line-height: 1.4; }
+[data-style="terminal"] h1 { letter-spacing: 0; }
+[data-style="terminal"] h1::after { content: ""; display: inline-block; width: .45em; height: .75em; margin-inline-start: .15em; vertical-align: -.06em; background: var(--accent); animation: blink 1.1s steps(1) infinite; }
+[data-style="terminal"] :is(code, pre) { font-family: var(--body-font); font-size: 1em; }
+[data-style="terminal"] strong { color: var(--accent); }
+[data-style="terminal"] .window { position: relative; padding: 30px 24px 22px; border: 1px solid var(--line); }
+[data-style="terminal"] .window > h2:first-child { position: absolute; top: -.65em; inset-inline-start: 14px; padding: 0 10px; background: var(--background); }
+[data-style="terminal"] .window > h2:first-child::before { content: "[ "; }
+[data-style="terminal"] .window > h2:first-child::after { content: " ]"; }
+[data-style="terminal"] .window > h2:first-child + .post-list { margin-top: 0; }
+[data-style="terminal"] .window > h2:first-child + .post-list li:first-child { border-top: 0; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-style="terminal"] h1::after { animation: none; } }
+
+/* ---------- Desktop: windows with title bars, and the footer as a taskbar ---------- */
+[data-style="desktop"] { --raised: #fff #333 #333 #fff; --bar: 36px; }
+[data-style="desktop"] h1 { letter-spacing: 0; }
+[data-style="desktop"] :is(h2, h3, h4) { font-family: var(--body-font); }
+[data-style="desktop"] .site-header { background: var(--background); border-bottom: 2px solid #555; box-shadow: inset 0 2px #fff; }
+[data-style="desktop"] main { padding-block: 36px 64px; }
+[data-style="desktop"] .window { position: relative; padding: calc(var(--bar) + 22px) 24px 24px; background: var(--background); border: 2px solid; border-color: var(--raised); box-shadow: 1px 1px 0 1px #000, 8px 8px 0 #0004; }
+[data-style="desktop"] .window[data-title]::before,
+[data-style="desktop"] .window > h2:first-child { position: absolute; top: 3px; inset-inline: 3px; height: var(--bar); margin: 0; padding-inline: 12px 44px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: linear-gradient(90deg, var(--accent), var(--accent-end)); color: var(--on-accent); font: 700 1rem/var(--bar) var(--body-font); letter-spacing: 0; }
+[data-style="desktop"] .window[data-title]::before { content: attr(data-title); content: attr(data-title) / ""; }
+[data-style="desktop"] .window::after { content: "×"; content: "×" / ""; position: absolute; top: 8px; inset-inline-end: 9px; width: 28px; height: 26px; background: var(--background); border: 2px solid; border-color: var(--raised); color: var(--text); font: 700 20px/20px var(--body-font); text-align: center; }
+[data-style="desktop"] .window > h2:first-child + .post-list { margin-top: 0; }
+[data-style="desktop"] .window > h2:first-child + .post-list li:first-child { border-top: 0; }
+[data-style="desktop"] :is(.theme-menu select, .tags a, .site-footer a) { background: var(--background); color: var(--text); border: 2px solid; border-color: var(--raised); }
+[data-style="desktop"] :is(.tags a, .site-footer a):active { border-color: #333 #fff #fff #333; }
+[data-style="desktop"] .site-footer { background: var(--background); border-top: 2px solid #fff; }
+[data-style="desktop"] .site-footer ul { gap: 6px; }
+[data-style="desktop"] .site-footer a { padding-inline: 16px; }
+[data-style="desktop"] .prose :is(div.highlight, pre) { border-color: #555 #fff #fff #555; }
+[data-style="desktop"] .prose div.highlight pre { border: 0; }
+@media (max-width: 600px) { [data-style="desktop"] .window { padding-inline: 16px; } }

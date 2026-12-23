@@ -1,0 +1,16 @@
+name: Retro desktop
+order: 4
+mode: light
+style: desktop
+background: "#c6c6c6"          # windows, menu and taskbar
+backdrop: "#007a7a"            # the desktop behind the windows
+text: "#000000"
+muted: "#3a3a3a"
+line: "#808080"
+accent: "#000080"              # links and the left side of title bars
+accent_end: "#0b6fb8"          # the right side of title bars
+heading_font: Pixelify Sans
+body_font: IBM Plex Sans
+corners: 0px
+soft: "#e2e2e2"
+on_accent: "#ffffff"
