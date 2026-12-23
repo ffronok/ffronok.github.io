@@ -5,5 +5,26 @@ redirect_from: /archives/
 ---
 <section class="window" data-title="Blog">
 <h1>Blog</h1>
-{% include post-list.html posts=site.posts %}
+<p class="lead">Notes on building software.</p>
+{% include post-list.html posts=site.posts hide_series=true %}
+</section>
+{%- for group in site.data.series %}
+<section class="window" id="{{ group.id }}">
+<h2>{{ group.name }}</h2>
+<p class="intro">{{ group.intro }}</p>
+<ol class="post-list">
+  {%- for item in group.parts %}
+  {%- assign post = site.posts | where: 'slug', item.post | first %}
+  <li>
+    <span>Part {{ forloop.index }}</span>
+    <a href="{{ post.url | relative_url }}">{{ item.name }}</a>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time>
+  </li>
+  {%- endfor %}
+</ol>
+</section>
+{%- endfor %}
+<section class="window">
+<h2>Topics</h2>
+{% include topics.html groups=site.tags folder="/tags/" %}
 </section>

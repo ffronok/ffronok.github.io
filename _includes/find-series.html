@@ -1,0 +1,16 @@
+{%- comment -%}
+  Usage: include find-series.html post=post
+  Sets series and part (nil if the article isn't in a series), part_number, previous_part and next_part.
+{%- endcomment -%}
+{%- assign series = nil -%}{%- assign part = nil -%}{%- assign previous_part = nil -%}{%- assign next_part = nil -%}
+{%- for group in site.data.series -%}
+  {%- assign before = nil -%}
+  {%- for item in group.parts -%}
+    {%- if item.post == include.post.slug -%}
+      {%- assign series = group -%}{%- assign part = item -%}{%- assign part_number = forloop.index -%}
+      {%- assign next_part = group.parts[forloop.index] -%}
+      {%- assign previous_part = before -%}
+    {%- endif -%}
+    {%- assign before = item -%}
+  {%- endfor -%}
+{%- endfor -%}

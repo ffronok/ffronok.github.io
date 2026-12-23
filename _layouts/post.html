@@ -1,22 +1,53 @@
 ---
 layout: default
 ---
-<article class="window" data-title="Article">
+{%- include find-series.html post=page -%}
+<article class="window article" data-title="Article">
   <header class="post-header">
+    {%- if series %}
+    <p class="meta"><a href="{{ '/blog/' | relative_url }}#{{ series.id }}">{{ series.name }}</a>, part {{ part_number }} of {{ series.parts.size }}</p>
+    {%- endif %}
     <h1>{{ page.title }}</h1>
     <p class="meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>
       {%- if page.last_modified_at %}, updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%-d %B %Y' }}</time>{% endif %}
     </p>
   </header>
+  {%- if page.headings.size > 1 %}
+  <nav class="toc" aria-labelledby="toc-title">
+    <p id="toc-title">On this page</p>
+    <ul>
+      {%- for heading in page.headings %}
+      <li><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
   <div class="prose">
 {{ content }}
   </div>
-  {%- if page.tags.size > 0 %}
-  <ul class="tags" aria-label="Topics">
-    {%- for tag in page.tags %}
-    <li><a href="{{ tag | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag }}</a></li>
-    {%- endfor %}
-  </ul>
-  {%- endif %}
+  <footer>
+    {%- if page.tags.size > 0 %}
+    <ul class="tags" aria-label="Topics">
+      {%- for tag in page.tags %}
+      <li><a href="{{ tag | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if series %}
+    <nav class="parts" aria-label="More in this series">
+      {%- if previous_part %}{% assign other = site.posts | where: 'slug', previous_part.post | first %}
+      <a href="{{ other.url | relative_url }}"><span>Previous part</span> {{ previous_part.name }}</a>
+      {%- endif %}
+      {%- if next_part %}{% assign other = site.posts | where: 'slug', next_part.post | first %}
+      <a class="next" href="{{ other.url | relative_url }}"><span>Next part</span> {{ next_part.name }}</a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+    {%- if page.comments %}
+    <div class="comments">
+{{ page.comments }}
+    </div>
+    {%- endif %}
+  </footer>
 </article>

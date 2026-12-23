@@ -1,9 +1,19 @@
-{%- comment -%} Usage: include post-list.html posts=site.posts {%- endcomment -%}
-<ul class="post-list">
-  {%- for post in include.posts limit: include.limit %}
+{%- comment -%}
+  Usage: include post-list.html posts=site.posts
+  Optional: limit=3, and hide_series=true to leave out articles that belong to a series.
+{%- endcomment -%}
+{%- capture items -%}
+  {%- for post in include.posts limit: include.limit -%}
+  {%- include find-series.html post=post -%}
+  {%- if series and include.hide_series %}{% continue %}{% endif %}
   <li>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <a href="{{ post.url | relative_url }}">{{ part.name | default: post.title }}</a>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time>
   </li>
-  {%- endfor %}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if items contains '<li>' %}
+<ul class="post-list">
+{{- items }}
 </ul>
+{%- endif %}

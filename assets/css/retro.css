@@ -29,8 +29,8 @@
 [data-style="desktop"] .window::after { content: "×"; content: "×" / ""; position: absolute; top: 8px; inset-inline-end: 9px; width: 28px; height: 26px; background: var(--background); border: 2px solid; border-color: var(--raised); color: var(--text); font: 700 20px/20px var(--body-font); text-align: center; }
 [data-style="desktop"] .window > h2:first-child + .post-list { margin-top: 0; }
 [data-style="desktop"] .window > h2:first-child + .post-list li:first-child { border-top: 0; }
-[data-style="desktop"] :is(.theme-menu select, .tags a, .site-footer a, .button) { background: var(--background); color: var(--text); border: 2px solid; border-color: var(--raised); }
-[data-style="desktop"] :is(.tags a, .site-footer a, .button):active { border-color: #333 #fff #fff #333; }
+[data-style="desktop"] :is(.theme-menu select, .tags a, .parts a, .site-footer a, .button) { background: var(--background); color: var(--text); border: 2px solid; border-color: var(--raised); }
+[data-style="desktop"] :is(.tags a, .parts a, .site-footer a, .button):active { border-color: #333 #fff #fff #333; }
 [data-style="desktop"] .site-footer { background: var(--background); border-top: 2px solid #fff; }
 [data-style="desktop"] .site-footer ul { gap: 6px; }
 [data-style="desktop"] .site-footer a { padding-inline: 16px; }
@@ -53,8 +53,12 @@
 :is([data-style="terminal"], [data-style="desktop"]) .project h2 { grid-area: auto; }
 @media (max-width: 600px) {
   [data-style="terminal"] .window { padding-inline: 16px; }
-  [data-style="terminal"] .project { padding-top: 18px; }
-  [data-style="terminal"] .project > h2:first-child { position: static; padding: 0; background: none; } /* long names need the room */
+  [data-style="terminal"] .window { padding-top: 18px; }
+  [data-style="terminal"] .window > h2:first-child { position: static; padding: 0; background: none; } /* long names need the room */
   [data-style="terminal"] .project .result { margin-top: 8px; }
   [data-style="desktop"] .window > h2:first-child { font-size: .95rem; }
 }
+
+/* Blog: section text starts at the top of its frame */
+:is([data-style="terminal"], [data-style="desktop"]) .window > h2:first-child + :is(.intro, .tags) { margin-top: 0; }
+@media (max-width: 600px) { [data-style="terminal"] .window > h2:first-child + :is(.intro, .tags, article, dl) { margin-top: 10px; } }

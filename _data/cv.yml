@@ -11,9 +11,12 @@ jobs:
       - name: Next generation payroll platform
         tools: Java 21, Spring Boot, Maven, JPA, SAP HANA, event-driven microservices, CQRS, CI/CD
         points:
+          - Work on a multi-tenant platform that is already used by clients in England and the US.
           - Added advanced file upload to the core payroll microservices, streamlining payroll calculations and data handling.
+          - Write complex business logic for payroll.
+          - Resolve defect tickets, support colleagues with customer defects, and talk directly with customers about their issues.
+          - Introduce new AI workflows into our development process.
           - Monitor services and business processes daily to keep operations reliable.
-          - Manage and resolve defect tickets.
           - Carried out several adoption initiatives to improve platform efficiency and user engagement.
 
   - role: Backend Engineer

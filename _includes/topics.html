@@ -1,0 +1,7 @@
+{%- comment -%} Usage: include topics.html groups=site.tags folder="/tags/" {%- endcomment -%}
+<ul class="tags">
+  {%- assign groups = include.groups | sort %}
+  {%- for group in groups %}
+  <li><a href="{{ group[0] | slugify | prepend: include.folder | append: '/' | relative_url }}">{{ group[0] }} ({{ group[1].size }})</a></li>
+  {%- endfor %}
+</ul>
