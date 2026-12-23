@@ -66,7 +66,6 @@ jobs:
         points:
           - Developed the live call dashboard and calling system.
           - Contributed more than 6,000 lines of code to the reporting module.
-          - The system is used in one of the prisons of Bangladesh.
       - name: Performance and automation
         points:
           - Cut database query time for data visualization by 70% through indexing.
