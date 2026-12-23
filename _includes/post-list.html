@@ -1,0 +1,9 @@
+{%- comment -%} Usage: include post-list.html posts=site.posts {%- endcomment -%}
+<ul class="post-list">
+  {%- for post in include.posts limit: include.limit %}
+  <li>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time>
+  </li>
+  {%- endfor %}
+</ul>
