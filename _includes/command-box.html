@@ -1,0 +1,42 @@
+{%- comment -%}
+  The command box on Home. Its answers come from the files in _data/, so there is nothing to update here.
+  The commands themselves are in assets/js/command-box.js.
+{%- endcomment -%}
+<section class="window command" id="command-box">
+  <h2>Explore by typing</h2>
+  <p class="intro">Type a command, tap one below, or just use the menu.</p>
+  <div class="screen">
+    <div class="log" role="log" aria-label="Answers" tabindex="0"></div>
+    <form>
+      <label for="command"><span class="prompt" aria-hidden="true"><span class="who">visitor@ffronok.dev:</span>~$</span><span class="hidden">Command</span></label>
+      <input id="command" type="text" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    </form>
+  </div>
+  <div class="chips">
+    {%- assign chips = "cv,work,blog,theme retro,surprise me" | split: "," %}
+    {%- for chip in chips %}
+    <button type="button" data-command="{{ chip }}">{{ chip }}</button>
+    {%- endfor %}
+  </div>
+</section>
+<noscript>
+  <section class="window">
+    <h2>Explore</h2>
+    <ul class="tags">
+      {%- for item in site.data.navigation %}
+      <li><a href="{{ item.url | relative_url }}">{{ item.name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+</noscript>
+{%- capture data -%}
+{
+  "pages": [{% for item in site.data.navigation %}{ "name": {{ item.name | jsonify }}, "url": {{ item.url | relative_url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "projects": {{ site.data.projects | jsonify }},
+  "links": {{ site.data.links | jsonify }},
+  "themes": [{% for t in site.data.themes %}{ "id": {{ t[0] | jsonify }}, "name": {{ t[1].name | jsonify }}, "order": {{ t[1].order | default: 99 }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "articles": [{% for post in site.posts limit: 10 %}{% include find-series.html post=post %}{ "name": {{ part.name | default: post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+{%- endcapture %}
+<script type="application/json" id="command-data">{{ data | replace: "</", "<\/" }}</script>
+<script src="{{ '/assets/js/command-box.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

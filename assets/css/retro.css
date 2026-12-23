@@ -29,8 +29,8 @@
 [data-style="desktop"] .window::after { content: "×"; content: "×" / ""; position: absolute; top: 8px; inset-inline-end: 9px; width: 28px; height: 26px; background: var(--background); border: 2px solid; border-color: var(--raised); color: var(--text); font: 700 20px/20px var(--body-font); text-align: center; }
 [data-style="desktop"] .window > h2:first-child + .post-list { margin-top: 0; }
 [data-style="desktop"] .window > h2:first-child + .post-list li:first-child { border-top: 0; }
-[data-style="desktop"] :is(.theme-menu select, .tags a, .parts a, .site-footer a, .button) { background: var(--background); color: var(--text); border: 2px solid; border-color: var(--raised); }
-[data-style="desktop"] :is(.tags a, .parts a, .site-footer a, .button):active { border-color: #333 #fff #fff #333; }
+[data-style="desktop"] :is(.theme-menu select, .tags a, .parts a, .site-footer a, .button, .chips button) { background: var(--background); color: var(--text); border: 2px solid; border-color: var(--raised); }
+[data-style="desktop"] :is(.tags a, .parts a, .site-footer a, .button, .chips button):active { border-color: #333 #fff #fff #333; }
 [data-style="desktop"] .site-footer { background: var(--background); border-top: 2px solid #fff; }
 [data-style="desktop"] .site-footer ul { gap: 6px; }
 [data-style="desktop"] .site-footer a { padding-inline: 16px; }
@@ -62,3 +62,12 @@
 /* Blog: section text starts at the top of its frame */
 :is([data-style="terminal"], [data-style="desktop"]) .window > h2:first-child + :is(.intro, .tags) { margin-top: 0; }
 @media (max-width: 600px) { [data-style="terminal"] .window > h2:first-child + :is(.intro, .tags, article, dl) { margin-top: 10px; } }
+
+/* Command box: part of the terminal itself, or a black prompt window on the desktop */
+[data-style="terminal"] .command { --screen: transparent; --screen-text: var(--text); --screen-prompt: var(--muted); --screen-command: var(--accent); }
+[data-style="terminal"] .screen { padding: 0; border: 0; font-family: var(--body-font); }
+[data-style="terminal"] :is(.log, .screen label, .chips button) { font-size: 1rem; }
+[data-style="terminal"] .chips button { border-radius: 0; font-family: var(--body-font); }
+[data-style="desktop"] .command { --screen: #000; --screen-text: #fff; --screen-prompt: #c6c6c6; --screen-command: #ffff8a; }
+[data-style="desktop"] .screen { border: 2px solid; border-color: #555 #fff #fff #555; }
+[data-style="desktop"] .chips button { border-radius: 0; font-family: var(--body-font); }

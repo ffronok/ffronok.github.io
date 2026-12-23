@@ -34,13 +34,36 @@ html:not([data-theme]) .theme-menu { display: none; } /* needs JavaScript */
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .site-footer p { margin: 0; }
 
-.window + .window { margin-top: 56px; }
+.window ~ .window { margin-top: 56px; }
 
 /* Soft color glow behind the top of Home */
 .home { --muted: var(--muted-on-glow); }
 .home::before { content: ""; position: absolute; inset: 0 0 auto; height: min(860px, 100%); z-index: -1; pointer-events: none;
   background: radial-gradient(46% 62% at 8% 12%, var(--glow-1), transparent), radial-gradient(40% 58% at 88% 6%, var(--glow-2), transparent), radial-gradient(36% 48% at 62% 48%, var(--glow-3), transparent), radial-gradient(46% 50% at 22% 74%, var(--glow-4), transparent);
   -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+
+/* Command box on Home. It looks like a dark screen in every plain theme, so it has its own colors. */
+.command { --screen: #12141c; --screen-text: #e9ecf5; --screen-prompt: #8fb0ff; --screen-command: #ffb199; }
+html:not([data-theme]) .command { display: none; } /* needs JavaScript */
+.screen { display: flex; flex-direction: column; height: 330px; margin-top: 18px; padding: 18px 22px; background: var(--screen); color: var(--screen-text); border: 1px solid var(--line); border-radius: var(--corners); font-family: var(--code-font); cursor: text; }
+.log { overflow-y: auto; overflow-wrap: anywhere; font-size: .92rem; }
+.log > div { padding-bottom: 14px; }
+.log p { margin: 0; }
+.prompt { color: var(--screen-prompt); }
+.screen :is(a, button) { color: var(--screen-command); }
+.screen button { padding: 4px 0; background: none; border: 0; font: inherit; text-align: start; cursor: pointer; }
+.screen button:hover { text-decoration: underline; }
+.screen .choices { display: flex; flex-wrap: wrap; gap: 2px 24px; }
+.screen :focus-visible { outline-color: var(--screen-prompt); }
+.screen form { display: flex; align-items: center; gap: 10px; }
+.screen label { flex: none; font-size: .92rem; }
+.screen input { flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; color: inherit; border: 0; caret-color: var(--screen-prompt); font: inherit; font-size: max(16px, .92rem); }
+.screen input:focus { outline: 0; }
+.screen:has(input:focus) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips button { min-height: 44px; padding: 6px 16px; background: var(--background); color: var(--accent); border: 1px solid var(--accent); border-radius: 99px; font: .92rem var(--code-font); cursor: pointer; }
+.chips button:hover { background: var(--accent); color: var(--on-accent); }
+.hidden { position: absolute; clip-path: inset(50%); }
 
 /* Lists of articles and topics */
 .post-list { margin-top: 20px; }
@@ -100,7 +123,7 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 
 /* Work */
 .project { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 56px; padding-top: 34px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
-.window + .project { margin-top: 34px; }
+.window ~ .project { margin-top: 34px; }
 .project h2, .project > div { grid-column: 2; }
 .project .result { grid-column: 1; grid-row: 1 / span 2; margin: 0; color: var(--accent); font: 700 1.75rem/1.15 var(--heading-font); letter-spacing: -.02em; text-wrap: balance; }
 .project p { margin: 10px 0 0; max-width: 40em; }
@@ -142,6 +165,10 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 @media (max-width: 600px) {
   .wrap { padding-inline: 18px; }
   main { padding-block: 28px 48px; }
+  .screen { padding: 14px; }
+  .who { display: none; } /* leaves room to type */
+  .screen button { padding-block: 9px; }
+  .screen .choices { gap: 0 20px; }
   .site-header nav { order: 1; width: 100%; }
   .site-header .wrap { gap: 0 10px; }
   .theme-menu select { padding-inline: 6px 2px; }
@@ -158,7 +185,7 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 @media print {
   @page { size: A4; margin: 13mm; }
   html { font-size: 10pt; }
-  .site-header, .site-footer, .skip, .button, .toc, .parts, .comments, .home::before { display: none; }
+  .site-header, .site-footer, .skip, .button, .toc, .parts, .comments, .command, .home::before { display: none; }
   .article { display: block; }
   .wrap { max-width: none; padding: 0; }
   main { padding: 0; }
