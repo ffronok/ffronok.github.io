@@ -7,7 +7,7 @@ I’m a software engineer in Nuremberg, Germany. I’ve been building software s
 
 I started in Bangladesh, working on call center and messaging systems. One of them sent [e-prescriptions to around 5 million people](/work/#health). Later I moved into finance at Elinvar, where I helped turn [a monolith into microservices](/work/#elinvar).
 
-Today I work with SAP teams through Infosys on [a payroll platform](/work/#payroll) used in England and the US. I write business logic, help colleagues solve customer problems and talk with customers directly.
+Today I work with SAP teams through Infosys on [a payroll platform](/work/#payroll) used in different countries. I write business logic, help colleagues solve customer problems and talk with customers directly.
 
 Right now I’m exploring how AI agents can work together, and bringing new AI workflows into our development.
 

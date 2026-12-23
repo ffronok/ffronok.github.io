@@ -11,7 +11,7 @@ jobs:
       - name: Next generation payroll platform
         tools: Java 21, Spring Boot, Maven, JPA, SAP HANA, event-driven microservices, CQRS, CI/CD
         points:
-          - Work on a multi-tenant platform that is already used by clients in England and the US.
+          - Work on a multi-tenant platform that is already used by clients in different countries.
           - Added advanced file upload to the core payroll microservices, streamlining payroll calculations and data handling.
           - Write complex business logic for payroll.
           - Resolve defect tickets, support colleagues with customer defects, and talk directly with customers about their issues.
@@ -61,7 +61,7 @@ jobs:
         points:
           - Designed and developed the CRM and e-prescription subsystems, used by more than 200 agents in five call centers.
           - Around 5 million users received e-prescriptions on their phones.
-      - name: SHOJON, Bangladesh Police
+      - name: SHOJON, Bangladesh government
         tools: Laravel, MySQL, Nginx, Git
         points:
           - Developed the live call dashboard and calling system.
