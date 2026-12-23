@@ -1,0 +1,72 @@
+# The projects on the Work page, in this order.
+# "result" is the big text beside a project. "id" is its address: /work/#elinvar
+
+# First version. Add more detail when you're ready.
+- id: payroll
+  name: Next generation payroll platform
+  company: Infosys/SAP
+  dates: 2024 to present
+  result: Used in England and the US
+  summary: A multi-tenant payroll platform, already used by clients in England and the US.
+  points:
+    - Write complex business logic for payroll.
+    - Support colleagues in resolving customer defects.
+    - Talk directly with customers about the issues they face.
+    - Introduce new AI workflows into our development process.
+  tools: Java 21, Spring Boot, Maven, JPA, SAP HANA, event-driven microservices, CQRS, CI/CD
+
+- id: elinvar
+  name: Elinvar platform
+  company: Elinvar GmbH
+  dates: 2022 to 2023
+  result: Monolith to microservices
+  summary: A platform for the finance industry, with web apps that show investment data in near real time.
+  points:
+    - Wrote complex business logic for financial data, such as assets under management and performance.
+    - Converted a monolithic system into microservices based on business requirements.
+    - Added features and refactored the existing codebase.
+  tools: Spring Boot, PostgreSQL, Docker, Git
+
+- id: health
+  name: National health call center
+  company: SynesisIT Limited
+  dates: 2018 to 2020
+  result: 5 million people
+  summary: Around 5 million people received e-prescriptions on their phones through Bangladesh's national health call center.
+  points:
+    - Designed and developed the CRM and e-prescription subsystems.
+    - More than 200 agents in five call centers use the system.
+  tools: Laravel, Asterisk, Vue.js, MySQL
+
+- id: sms
+  name: SMS gateway
+  company: SynesisIT Limited
+  dates: 2020 to 2022
+  result: 50,000 messages a day
+  summary: A platform that sends more than 50,000 text messages across Bangladesh every day.
+  points:
+    - Designed the platform to scale and to keep running if one part fails.
+    - Developed the REST API that other companies use to connect.
+  tools: Spring Boot, Spring Cloud, MongoDB, RabbitMQ, Docker, Git
+
+- id: contact-center
+  name: Contact center
+  company: SynesisIT Limited
+  dates: 2020 to 2022
+  result: 800 calls at once
+  summary: The phone system behind a national health service that offers remote diagnosis to more than 30 million rural people.
+  points:
+    - Used Asterisk-Java to reduce CPU load on the telephony server, supporting up to 800 concurrent calls.
+    - Analyzed voice packets in Wireshark to keep VoIP and data traffic from interfering.
+  tools: Asterisk, Spring Boot, MySQL NDB Cluster, RabbitMQ
+
+- id: convey
+  name: Convey meeting platform
+  company: SynesisIT Limited
+  dates: 2020 to 2022
+  result: 300 people in meetings
+  summary: An online meeting platform where more than 300 people can hold meetings.
+  points:
+    - Designed a highly available connector between two services.
+    - Used Redis Cluster to increase throughput and reduce latency.
+  tools: Spring Boot, Spring Cloud, Redis, Docker, Git

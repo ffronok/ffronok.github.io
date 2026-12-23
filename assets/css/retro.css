@@ -43,3 +43,18 @@
 :is([data-style="terminal"], [data-style="desktop"]) .cv-jobs h2 + article { margin-top: 0; padding-top: 0; border-top: 0; }
 :is([data-style="terminal"], [data-style="desktop"]) .cv-side dl { margin-top: 0; }
 @media (max-width: 800px) { :is([data-style="terminal"], [data-style="desktop"]) .cv { grid-template-columns: minmax(0, 1fr); } }
+
+/* Work: the project name is in the frame, so the rest starts at the top */
+[data-style="terminal"] .project { padding-top: 30px; }
+[data-style="desktop"] .project { padding-top: calc(var(--bar) + 22px); }
+:is([data-style="terminal"], [data-style="desktop"]) .project .result { margin-top: 0; letter-spacing: 0; }
+[data-style="desktop"] .project .result { font-family: var(--body-font); }
+[data-style="desktop"] .project { border: 2px solid; border-color: var(--raised); }
+:is([data-style="terminal"], [data-style="desktop"]) .project h2 { grid-area: auto; }
+@media (max-width: 600px) {
+  [data-style="terminal"] .window { padding-inline: 16px; }
+  [data-style="terminal"] .project { padding-top: 18px; }
+  [data-style="terminal"] .project > h2:first-child { position: static; padding: 0; background: none; } /* long names need the room */
+  [data-style="terminal"] .project .result { margin-top: 8px; }
+  [data-style="desktop"] .window > h2:first-child { font-size: .95rem; }
+}

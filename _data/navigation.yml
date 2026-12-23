@@ -1,6 +1,8 @@
 # The top menu, in order. Each page needs a name and an address.
 - name: Blog
   url: /blog/
+- name: Work
+  url: /work/
 - name: CV
   url: /cv/
 - name: About
