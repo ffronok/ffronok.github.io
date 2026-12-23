@@ -1,0 +1,66 @@
+---
+title: CV
+layout: default
+---
+{%- assign cv = site.data.cv -%}
+<div class="cv">
+  <header class="window cv-head" data-title="CV">
+    <img src="{{ '/assets/profilephoto/farhan-480.jpg' | relative_url }}" width="132" height="132" alt="Portrait of {{ cv.name }}">
+    <div>
+      <h1>{{ cv.name }}</h1>
+      <p>{{ cv.title }}</p>
+    </div>
+    <button class="button" type="button" onclick="print()">Print or save as PDF</button>
+  </header>
+
+  <section class="window cv-jobs">
+    <h2>Experience</h2>
+    {%- for job in cv.jobs %}
+    <article>
+      <h3>{{ job.role }}, {{ job.company }}</h3>
+      <p class="meta">{{ job.dates }}</p>
+      {%- for project in job.projects %}
+      {%- if project.name %}
+      <h4>{{ project.name }}</h4>
+      {%- endif %}
+      {%- if project.tools %}
+      <p class="meta">{{ project.tools }}</p>
+      {%- endif %}
+      <ul>
+        {%- for point in project.points %}
+        <li>{{ point }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+    </article>
+    {%- endfor %}
+  </section>
+
+  <div class="cv-side">
+    <section class="window">
+      <h2>Contact</h2>
+      <dl>
+        <dt>Location</dt><dd>{{ cv.location }}</dd>
+        {%- for link in site.data.links %}
+        <dt>{{ link.name }}</dt><dd><a href="{{ link.url }}">{{ link.text }}</a></dd>
+        {%- endfor %}
+      </dl>
+    </section>
+    <section class="window">
+      <h2>Skills</h2>
+      <dl>
+        {%- for skill in cv.skills %}
+        <dt>{{ skill.group }}</dt><dd>{{ skill.items }}</dd>
+        {%- endfor %}
+      </dl>
+    </section>
+    <section class="window">
+      <h2>Education</h2>
+      <dl>
+        {%- for item in cv.education %}
+        <dt>{{ item.degree }}</dt><dd>{{ item.school }}, {{ item.dates }}</dd>
+        {%- endfor %}
+      </dl>
+    </section>
+  </div>
+</div>

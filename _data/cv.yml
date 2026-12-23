@@ -1,0 +1,93 @@
+# Everything on the CV page. Put your newest job first.
+name: Md. Farhan Fuad Ronok
+title: Senior software engineer, Java and Spring Boot
+location: Nuremberg, Germany
+
+jobs:
+  - role: Senior Consultant (external)
+    company: SAP
+    dates: January 2024 to present
+    projects:
+      - name: Next generation payroll platform
+        tools: Spring Boot
+        points:
+          - Added advanced file upload to the core payroll microservices, streamlining payroll calculations and data handling.
+          - Monitor services and business processes daily to keep operations reliable.
+          - Manage and resolve defect tickets.
+          - Carried out several adoption initiatives across the platform.
+
+  - role: Backend Engineer
+    company: Elinvar GmbH
+    dates: June 2022 to December 2023
+    projects:
+      - name: Elinvar platform
+        tools: Spring Boot, PostgreSQL, Docker
+        points:
+          - Computed financial data, such as assets under management and performance, for near real-time web apps.
+          - Converted a monolithic system into microservices based on business requirements.
+          - Added features and refactored the existing codebase.
+
+  - role: Analyst Programmer
+    company: SynesisIT Limited
+    dates: April 2020 to March 2022
+    projects:
+      - name: Contact center
+        tools: Asterisk, Spring Boot, MySQL NDB Cluster, RabbitMQ
+        points:
+          - Used Asterisk-Java to reduce CPU load on the telephony server, supporting up to 800 concurrent calls.
+          - Analyzed voice packets in Wireshark to keep VoIP and data traffic from interfering.
+      - name: SMS gateway
+        tools: Spring Boot, Spring Cloud, MongoDB, RabbitMQ, Docker
+        points:
+          - Designed a scalable, redundant platform that sends more than 50,000 messages a day.
+          - Developed the REST API for third-party integration.
+      - name: Convey meeting platform
+        tools: Spring Boot, Spring Cloud, Redis, Docker
+        points:
+          - Designed a highly available connector between two services.
+          - Used Redis Cluster to increase throughput and reduce latency.
+
+  - role: Senior Programmer
+    company: SynesisIT Limited
+    dates: April 2018 to April 2020
+    projects:
+      - name: National health call center (16263)
+        tools: Laravel, Asterisk, Vue.js, MySQL
+        points:
+          - Designed and developed the CRM and e-prescription subsystems, used by more than 200 agents in five call centers.
+          - Around 5 million users received e-prescriptions on their phones.
+      - name: SHOJON, Bangladesh Police
+        tools: Laravel, MySQL, Nginx
+        points:
+          - Developed the live call dashboard, calling system and much of the reporting module.
+      - name: Performance and automation
+        points:
+          - Cut database query time for data visualization by 70% through indexing.
+          - Automated call center deployment and production database backups with Bash.
+
+  - role: Assistant Programmer
+    company: SynesisIT Limited
+    dates: April 2016 to April 2018
+    projects:
+      - points: # no project name needed
+          - Developed the real-time prescription view for call center agents.
+          - Developed a call center dashboard showing live backend data.
+
+skills:
+  - group: Languages
+    items: Java, JavaScript, Bash
+  - group: Frameworks
+    items: Spring Boot, Spring Cloud, Hibernate, Laravel, Vue.js
+  - group: Data and messaging
+    items: PostgreSQL, MySQL, MongoDB, Redis, RabbitMQ
+  - group: Telephony
+    items: Asterisk, VoIP, Wireshark
+  - group: Tools
+    items: Docker, Git, Vim
+  - group: Practice
+    items: Microservices, SOA, object-oriented design, Scrum, Kanban
+
+education:
+  - degree: B.Sc. in Computer Science and Engineering
+    school: Ahsanullah University of Science and Technology
+    dates: 2012 to 2016
