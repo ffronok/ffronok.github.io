@@ -61,7 +61,8 @@ html:not([data-theme]) .theme-menu { display: none; } /* needs JavaScript */
 
 /* Command box on Home. It looks like a dark screen in every plain theme, so it has its own colors. */
 .command { --screen: #12141c; --screen-text: #e9ecf5; --screen-prompt: #8fb0ff; --screen-command: #ffb199; }
-html:not([data-theme]) .command { display: none; } /* needs JavaScript */
+html:not([data-theme]) :is(.command, .cv-head .button) { display: none; } /* need JavaScript */
+noscript .window { margin-top: 56px; }
 .screen { display: flex; flex-direction: column; height: 280px; margin-top: 18px; padding: 18px 22px; background: var(--screen); color: var(--screen-text); border: 1px solid var(--line); border-radius: var(--corners); font-family: var(--code-font); cursor: text; }
 .log { overflow-y: auto; overflow-wrap: anywhere; font-size: .92rem; }
 .log > div { padding-bottom: 14px; }

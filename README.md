@@ -201,7 +201,7 @@ Then open <http://localhost:4000>. Most changes show after you reload the page. 
 | `_posts/` | Articles |
 | `_pages/` | Blog, Work, CV, About and Contact |
 | `_layouts/`, `_includes/` | How pages are put together |
-| `_plugins/` | Contents lists, clickable pictures and "updated" dates |
+| `_plugins/` | Contents lists and clickable pictures in articles |
 | `assets/` | Styles, fonts, pictures and the command box script |
 | `tools/` | The theme check |
 
