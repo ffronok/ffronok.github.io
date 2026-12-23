@@ -34,7 +34,7 @@ html:not([data-theme]) .theme-menu { display: none; } /* needs JavaScript */
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .site-footer p { margin: 0; }
 
-.window ~ .window { margin-top: 56px; }
+.window ~ :is(.window, .columns), .columns ~ .window { margin-top: 56px; }
 
 /* Soft color glow behind the top of Home */
 .home { --muted: var(--muted-on-glow); }
@@ -42,10 +42,26 @@ html:not([data-theme]) .theme-menu { display: none; } /* needs JavaScript */
   background: radial-gradient(46% 62% at 8% 12%, var(--glow-1), transparent), radial-gradient(40% 58% at 88% 6%, var(--glow-2), transparent), radial-gradient(36% 48% at 62% 48%, var(--glow-3), transparent), radial-gradient(46% 50% at 22% 74%, var(--glow-4), transparent);
   -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
 
+/* Home */
+.hero { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; align-items: center; }
+.hero img { display: block; width: 100%; height: auto; border-radius: var(--corners); }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+.hero .lead { color: var(--text); }
+.hero .button { margin-top: 22px; }
+.shortcuts, .whoami { display: none; } /* retro themes only */
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; }
+.columns .window { margin: 0; }
+.columns .window > p { margin: 14px 0 0; }
+.post-list.stacked li { flex-direction: column; gap: 2px; }
+.now { margin: 20px 0 0; }
+.now div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.now dt { font-weight: 600; }
+.now dd { margin: 0; }
+
 /* Command box on Home. It looks like a dark screen in every plain theme, so it has its own colors. */
 .command { --screen: #12141c; --screen-text: #e9ecf5; --screen-prompt: #8fb0ff; --screen-command: #ffb199; }
 html:not([data-theme]) .command { display: none; } /* needs JavaScript */
-.screen { display: flex; flex-direction: column; height: 330px; margin-top: 18px; padding: 18px 22px; background: var(--screen); color: var(--screen-text); border: 1px solid var(--line); border-radius: var(--corners); font-family: var(--code-font); cursor: text; }
+.screen { display: flex; flex-direction: column; height: 280px; margin-top: 18px; padding: 18px 22px; background: var(--screen); color: var(--screen-text); border: 1px solid var(--line); border-radius: var(--corners); font-family: var(--code-font); cursor: text; }
 .log { overflow-y: auto; overflow-wrap: anywhere; font-size: .92rem; }
 .log > div { padding-bottom: 14px; }
 .log p { margin: 0; }
@@ -151,7 +167,7 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 
 @media (max-width: 800px) {
   .cv { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .project { grid-template-columns: minmax(0, 1fr); }
+  .project, .columns { grid-template-columns: minmax(0, 1fr); }
   .article { grid-template-columns: minmax(0, 1fr); }
   .article > .toc { grid-area: auto; position: static; }
   .project h2, .project > div, .project .result { grid-column: 1; grid-row: auto; }
@@ -165,7 +181,10 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 @media (max-width: 600px) {
   .wrap { padding-inline: 18px; }
   main { padding-block: 28px 48px; }
-  .screen { padding: 14px; }
+  .hero { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .hero .lead { font-size: 1rem; }
+  .now div { grid-template-columns: 1fr; }
+  .screen { height: 360px; padding: 14px; }
   .who { display: none; } /* leaves room to type */
   .screen button { padding-block: 9px; }
   .screen .choices { gap: 0 20px; }

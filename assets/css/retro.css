@@ -71,3 +71,16 @@
 [data-style="desktop"] .command { --screen: #000; --screen-text: #fff; --screen-prompt: #c6c6c6; --screen-command: #ffff8a; }
 [data-style="desktop"] .screen { border: 2px solid; border-color: #555 #fff #fff #555; }
 [data-style="desktop"] .chips button { border-radius: 0; font-family: var(--body-font); }
+
+/* Home */
+[data-style="terminal"] .whoami { display: block; margin: 0 0 10px; color: var(--muted); }
+[data-style="terminal"] .photo { background: color-mix(in srgb, var(--accent) 60%, #000); }
+[data-style="terminal"] .photo img { filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
+[data-style="desktop"] .shortcuts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 24px; }
+[data-style="desktop"] .shortcuts a { display: grid; justify-items: center; gap: 4px; min-width: 64px; padding: 6px; color: #fff; text-decoration: none; }
+[data-style="desktop"] .shortcuts a:hover { text-decoration: underline; }
+[data-style="desktop"] .shortcuts a:focus-visible { outline-color: #fff; }
+:is([data-style="terminal"], [data-style="desktop"]) .columns { gap: 40px 32px; }
+:is([data-style="terminal"], [data-style="desktop"]) .now { margin-top: 0; }
+:is([data-style="terminal"], [data-style="desktop"]) .now div:first-child { padding-top: 0; border-top: 0; }
+@media (max-width: 600px) { [data-style="terminal"] .now { margin-top: 10px; } }

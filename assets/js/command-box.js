@@ -62,6 +62,12 @@
     if (page('contact')) line(link('Open the Contact page', page('contact').url));
   });
 
+  if (data.now && data.now.length) {
+    commands.set('now', () => {
+      for (const { label, text } of data.now) line(label + ': ' + text);
+    });
+  }
+
   commands.set('theme', words => {
     if (!words) return choices(data.themes.map(t => button('theme ' + t.id, t.name)));
     const found = search(data.themes, words, t => [t.id, t.name]);

@@ -1,11 +1,43 @@
 ---
 layout: default
 ---
-<div class="window" data-title="Welcome">
-  <h1>{{ site.short_name }}</h1>
-</div>
-{% include command-box.html %}
-<section class="window">
-  <h2>Latest articles</h2>
-  {% include post-list.html posts=site.posts limit=3 %}
+{% include shortcuts.html %}
+<section class="window hero" data-title="Welcome">
+  <div class="photo"><img src="{{ '/assets/profilephoto/farhan-480.jpg' | relative_url }}" width="180" height="180" alt="Portrait of {{ site.short_name }}"></div>
+  <div>
+    <p class="whoami prompt" aria-hidden="true"><span class="who">visitor@ffronok.dev:</span>~$ whoami</p>
+    <h1>Hi, I’m Farhan</h1>
+    <p class="lead">I’m a software engineer in Nuremberg. I build backend systems for payroll, finance and healthcare.</p>
+    <a class="button" href="{{ '/cv/' | relative_url }}">Read my CV</a>
+  </div>
 </section>
+{% include command-box.html %}
+<div class="columns">
+  <section class="window">
+    <h2>Selected work</h2>
+    <ul class="post-list stacked">
+      {%- for project in site.data.projects limit: 3 %}
+      <li>
+        <a href="{{ '/work/' | relative_url }}#{{ project.id }}">{{ project.name }}</a>
+        <span class="meta">{{ project.result }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p><a href="{{ '/work/' | relative_url }}">See all work</a></p>
+  </section>
+  <section class="window">
+    <h2>Latest articles</h2>
+    {% include post-list.html posts=site.posts limit=3 %}
+    <p><a href="{{ '/blog/' | relative_url }}">See all articles</a></p>
+  </section>
+</div>
+{%- if site.data.now.size > 0 %}
+<section class="window">
+  <h2>Now</h2>
+  <dl class="now">
+    {%- for item in site.data.now %}
+    <div><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
+    {%- endfor %}
+  </dl>
+</section>
+{%- endif %}

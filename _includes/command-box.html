@@ -33,6 +33,7 @@
 {
   "pages": [{% for item in site.data.navigation %}{ "name": {{ item.name | jsonify }}, "url": {{ item.url | relative_url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
   "projects": {{ site.data.projects | jsonify }},
+  "now": {{ site.data.now | jsonify }},
   "links": {{ site.data.links | jsonify }},
   "themes": [{% for t in site.data.themes %}{ "id": {{ t[0] | jsonify }}, "name": {{ t[1].name | jsonify }}, "order": {{ t[1].order | default: 99 }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
   "articles": [{% for post in site.posts limit: 10 %}{% include find-series.html post=post %}{ "name": {{ part.name | default: post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}]
