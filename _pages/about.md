@@ -1,5 +1,6 @@
 ---
 title: About
+description: "Farhan Fuad Ronok has been building software since 2016, from call centers in Bangladesh to payroll and finance in Germany."
 ---
 
 I’m a software engineer in Nuremberg, Germany. I’ve been building software since 2016.

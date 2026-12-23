@@ -1,9 +1,11 @@
 # ---------------------------------------------------------------- Your site
 title: Md Farhan Fuad Ronok
 short_name: Farhan Fuad Ronok # shown in the top menu and footer
-description: >-
-  This is a description
-url: "https://ffronok.github.io"
+tagline: Software engineer in Nuremberg # shown with your name in search results
+description: >- # for search results and shared links. A page can have its own "description:"
+  Farhan Fuad Ronok is a software engineer in Nuremberg who builds backend systems
+  for payroll, finance and healthcare.
+url: "https://www.ffronok.dev"
 baseurl: ""
 lang: en
 timezone: Europe/Berlin
