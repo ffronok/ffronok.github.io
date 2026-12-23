@@ -99,7 +99,7 @@
   function showProject(p) {
     line(element('strong', p.name));
     line(p.company + ', ' + p.dates);
-    line(p.result);
+    line(p.role);
     line(p.tools);
     line(link('Read more', page('work').url + '#' + p.id));
   }

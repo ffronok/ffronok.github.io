@@ -1,10 +1,8 @@
-# Articles that belong together, shown as one group on the Blog page.
-# "post" is the article's file name without the date and .md. "name" is a short title for lists.
-- id: portfolio-site
-  name: Build your own portfolio site
-  intro: How I built the first version of this site with Jekyll, the Chirpy theme and GitHub Pages.
+# Articles that belong together. Each one shows "part 2 of 4" and links to the parts around it.
+# A part is the article's file name without the date and .md.
+- name: Build your own portfolio site
   parts:
-    - { post: howToCreateThisBlog, name: Set up your computer }
-    - { post: howToUseChirpyRunAndDeploy, name: Set up Chirpy and run it locally }
-    - { post: howToAddCommentSectionWithGiscuss, name: Add comments using Giscus }
-    - { post: howToThisPortfolioSiteToCustomDomain, name: Set a custom domain }
+    - howToCreateThisBlog
+    - howToUseChirpyRunAndDeploy
+    - howToAddCommentSectionWithGiscuss
+    - howToThisPortfolioSiteToCustomDomain

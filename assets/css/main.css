@@ -90,14 +90,12 @@ noscript .window { margin-top: 56px; }
 .post-list a:hover { color: var(--accent); text-decoration: underline; }
 .post-list time, .meta { color: var(--muted); }
 .post-list time { flex: none; }
+.post-list p { margin: 2px 0 0; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 .tags a { display: block; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--corners); text-decoration: none; }
 .tags a:hover { border-color: var(--accent); }
 
 .window > .intro { max-width: 42em; margin: 10px 0 0; color: var(--muted); }
-ol.post-list li { justify-content: start; }
-ol.post-list span { flex: none; color: var(--muted); }
-ol.post-list time { margin-inline-start: auto; }
 
 /* Articles: contents list beside the text, above it on small screens */
 .article { display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 1fr); gap: 0 56px; }
@@ -140,10 +138,10 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 .lead { max-width: 36em; margin: 14px 0 0; color: var(--muted); font-size: 1.15rem; }
 
 /* Work */
-.project { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 56px; padding-top: 34px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.project { display: grid; grid-template: auto 1fr / 280px minmax(0, 1fr); gap: 0 56px; padding-top: 34px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
 .window ~ .project { margin-top: 34px; }
-.project h2, .project > div { grid-column: 2; }
-.project .result { grid-column: 1; grid-row: 1 / span 2; margin: 0; color: var(--accent); font: 700 1.75rem/1.15 var(--heading-font); letter-spacing: -.02em; text-wrap: balance; }
+.project > div { grid-area: 1 / 2 / span 2; }
+.project .role { text-wrap: balance; }
 .project p { margin: 10px 0 0; max-width: 40em; }
 .project .meta:first-child { margin-top: 4px; }
 .project ul { margin: 10px 0 0; padding-inline-start: 20px; }
@@ -169,11 +167,11 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 
 @media (max-width: 800px) {
   .cv { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .project, .columns { grid-template-columns: minmax(0, 1fr); }
+  .project, .columns { grid-template: none / minmax(0, 1fr); }
   .article { grid-template-columns: minmax(0, 1fr); }
   .article > .toc { grid-area: auto; position: static; }
-  .project h2, .project > div, .project .result { grid-column: 1; grid-row: auto; }
-  .project .result { margin-top: 8px; font-size: 1.5rem; }
+  .project > div { grid-area: auto; }
+  .project .meta:first-child { margin-top: 10px; }
 }
 @media (max-width: 600px) {
   .cv-head { grid-template-columns: 84px 1fr; gap: 18px; }
@@ -197,7 +195,6 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
   .theme-menu label { position: absolute; clip-path: inset(50%); }
   .home::before { background: radial-gradient(95% 40% at 0 8%, var(--glow-1), transparent), radial-gradient(90% 38% at 100% 4%, var(--glow-2), transparent), radial-gradient(90% 34% at 90% 48%, var(--glow-3), transparent), radial-gradient(95% 36% at 0 72%, var(--glow-4), transparent); }
   .post-list li { flex-direction: column; gap: 2px; }
-  ol.post-list time { margin: 0; }
   .toc a { padding-block: 10px; }
   .parts { grid-template-columns: 1fr; }
   .parts .next { grid-column: 1; }

@@ -5,7 +5,7 @@ layout: default
 <article class="window article" data-title="Article">
   <header class="post-header">
     {%- if series %}
-    <p class="meta"><a href="{{ '/blog/' | relative_url }}#{{ series.id }}">{{ series.name }}</a>, part {{ part_number }} of {{ series.parts.size }}</p>
+    <p class="meta">{{ series.name }}, part {{ part_number }} of {{ series.parts.size }}</p>
     {%- endif %}
     <h1>{{ page.title }}</h1>
     <p class="meta">
@@ -27,20 +27,13 @@ layout: default
 {{ content }}
   </div>
   <footer>
-    {%- if page.tags.size > 0 %}
-    <ul class="tags" aria-label="Topics">
-      {%- for tag in page.tags %}
-      <li><a href="{{ tag | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag }}</a></li>
-      {%- endfor %}
-    </ul>
-    {%- endif %}
     {%- if series %}
     <nav class="parts" aria-label="More in this series">
-      {%- if previous_part %}{% assign other = site.posts | where: 'slug', previous_part.post | first %}
-      <a href="{{ other.url | relative_url }}"><span>Previous part</span> {{ previous_part.name }}</a>
+      {%- if previous_part %}{% assign other = site.posts | where: 'slug', previous_part | first %}
+      <a href="{{ other.url | relative_url }}"><span>Previous part</span> {{ other.title }}</a>
       {%- endif %}
-      {%- if next_part %}{% assign other = site.posts | where: 'slug', next_part.post | first %}
-      <a class="next" href="{{ other.url | relative_url }}"><span>Next part</span> {{ next_part.name }}</a>
+      {%- if next_part %}{% assign other = site.posts | where: 'slug', next_part | first %}
+      <a class="next" href="{{ other.url | relative_url }}"><span>Next part</span> {{ other.title }}</a>
       {%- endif %}
     </nav>
     {%- endif %}

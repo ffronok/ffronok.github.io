@@ -41,8 +41,6 @@ Create a file in `_posts/` named with the date and a short name, such as `2027-0
 title: Handling 800 calls at the same time
 description: How we built a contact center with Asterisk and Spring Boot.
 date: 2027-01-15 09:00:00 +0100
-categories: [backend]
-tags: [asterisk, spring boot]
 ---
 
 Start with one or two sentences on what the reader will learn.
@@ -56,13 +54,14 @@ Normal text, **bold text** and a [link](https://www.asterisk.org/).
 {% include comment.html %}
 ```
 
+- **Description:** one sentence, shown on the Blog page and in search results
 - **Contents list:** made from your `##` headings when there are at least two
 - **Pictures:** upload them to `assets/img/` first. The text in `[ ]` describes the picture for people who can't see it
 - **Comments:** the last line adds the comment box. Leave it out for an article without comments
 - **Date:** an article dated in the future stays hidden, and only appears with the first change you publish after that date
 - **Don't rename a published file.** Its address would change, and links and comments would be lost
 
-To group articles into a series, add them to `_data/series.yml`.
+To connect articles into a series, with links to the previous and next part, add them to `_data/series.yml`.
 
 ## 📄 Add a job to the CV
 
@@ -91,15 +90,15 @@ In `_data/projects.yml`, the order is the order on the Work page. The first thre
   name: Example platform
   company: Example GmbH
   dates: 2028 to present
-  result: 2 million users
-  summary: One sentence on what it is and who uses it.
+  role: Designed the platform and its API
+  summary: A platform for online orders, used by 2 million people.
   points:
     - What you did.
     - What got better.
   tools: Java, Spring Boot, PostgreSQL
 ```
 
-`result` is the big text, so keep it to a few words. `id` is one word in small letters. It is used in the address `/work/#example` and in the command `work example`.
+`role` is one short line on what you did. It also shows on Home. `id` is one word in small letters. It is used in the address `/work/#example` and in the command `work example`.
 
 ## 🧠 Update "Now"
 
