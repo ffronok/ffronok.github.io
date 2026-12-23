@@ -53,10 +53,11 @@ html:not([data-theme]) .theme-menu { display: none; } /* needs JavaScript */
 .columns .window { margin: 0; }
 .columns .window > p { margin: 14px 0 0; }
 .post-list.stacked li { flex-direction: column; gap: 2px; }
-.now { margin: 20px 0 0; }
-.now div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
-.now dt { font-weight: 600; }
-.now dd { margin: 0; }
+.facts { margin: 20px 0 0; }
+.facts div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts dd a { display: inline-block; padding-block: 10px; margin-block: -10px; } /* easier to tap */
 
 /* Command box on Home. It looks like a dark screen in every plain theme, so it has its own colors. */
 .command { --screen: #12141c; --screen-text: #e9ecf5; --screen-prompt: #8fb0ff; --screen-command: #ffb199; }
@@ -183,7 +184,7 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
   main { padding-block: 28px 48px; }
   .hero { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: start; }
   .hero .lead { font-size: 1rem; }
-  .now div { grid-template-columns: 1fr; }
+  .facts div { grid-template-columns: 1fr; }
   .screen { height: 360px; padding: 14px; }
   .who { display: none; } /* leaves room to type */
   .screen button { padding-block: 9px; }

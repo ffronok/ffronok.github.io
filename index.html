@@ -34,7 +34,7 @@ layout: default
 {%- if site.data.now.size > 0 %}
 <section class="window">
   <h2>Now</h2>
-  <dl class="now">
+  <dl class="facts">
     {%- for item in site.data.now %}
     <div><dt>{{ item.label }}</dt><dd>{{ item.text }}</dd></div>
     {%- endfor %}

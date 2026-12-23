@@ -1,0 +1,13 @@
+---
+title: Contact
+layout: default
+---
+<section class="window" data-title="Contact">
+  <h1>Contact</h1>
+  <p class="lead">Email is the best way to reach me. You can also find me here.</p>
+  <dl class="facts">
+    {%- for link in site.data.links %}
+    <div><dt>{{ link.name }}</dt><dd><a href="{{ link.url }}">{{ link.text }}</a></dd></div>
+    {%- endfor %}
+  </dl>
+</section>

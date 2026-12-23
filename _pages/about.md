@@ -2,18 +2,12 @@
 title: About
 ---
 
-### Hi there 👋👋
+I’m a software engineer in Nuremberg, Germany. I’ve been building software since 2016.
 
-#### Who I am?
-- A software developer based in **[Germany](https://en.wikipedia.org/wiki/Germany).**
-- Have 9 years of hands-on experience in **software development**
-- Developed products for **Financial service, Healthcare, contact center** business domains.
-- Have built **web** apps in **monolithic** and **microservices** architectures.
+I started in Bangladesh, working on call center and messaging systems. One of them sent [e-prescriptions to around 5 million people](/work/#health). Later I moved into finance at Elinvar, where I helped turn [a monolith into microservices](/work/#elinvar).
 
-#### What I'm doing?
-- 🏢 Working at **Infosys** as a **Senior Software Engineer**, and currently working with the SAP teams.
-- 👨‍💻 Writing `JAVA` and working with distributed systems.
-- 🌍 Mostly active on **[LinkedIn](https://www.linkedin.com/in/ffronok)**.
-- 📚 Currently learning about **clean architecture**.
-- 🛠️ Working on **microservices**, **distributed systems** professionally.
+Today I work with SAP teams through Infosys on [a payroll platform](/work/#payroll) used in England and the US. I write business logic, help colleagues solve customer problems and talk with customers directly.
 
+Right now I’m exploring how AI agents can work together, and bringing new AI workflows into our development.
+
+[Read my CV](/cv/) or [get in touch](/contact/).

@@ -78,9 +78,16 @@
 [data-style="terminal"] .photo img { filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; }
 [data-style="desktop"] .shortcuts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 24px; }
 [data-style="desktop"] .shortcuts a { display: grid; justify-items: center; gap: 4px; min-width: 64px; padding: 6px; color: #fff; text-decoration: none; }
+@media (max-width: 600px) {
+  [data-style="desktop"] .shortcuts { gap: 8px 0; justify-content: space-between; }
+  [data-style="desktop"] .shortcuts a { min-width: 56px; padding-inline: 0; }
+}
 [data-style="desktop"] .shortcuts a:hover { text-decoration: underline; }
 [data-style="desktop"] .shortcuts a:focus-visible { outline-color: #fff; }
 :is([data-style="terminal"], [data-style="desktop"]) .columns { gap: 40px 32px; }
-:is([data-style="terminal"], [data-style="desktop"]) .now { margin-top: 0; }
-:is([data-style="terminal"], [data-style="desktop"]) .now div:first-child { padding-top: 0; border-top: 0; }
-@media (max-width: 600px) { [data-style="terminal"] .now { margin-top: 10px; } }
+:is([data-style="terminal"], [data-style="desktop"]) h2 + .facts { margin-top: 0; }
+:is([data-style="terminal"], [data-style="desktop"]) .facts div:first-child { padding-top: 0; border-top: 0; }
+@media (max-width: 600px) { [data-style="terminal"] h2 + .facts { margin-top: 10px; } }
+
+/* Keep every letter separate, or "ffronok" looks like it has one f */
+[data-style="terminal"] body { font-variant-ligatures: none; }
