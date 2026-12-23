@@ -7,8 +7,7 @@ My personal site, built with [Jekyll](https://jekyllrb.com/) and hosted on GitHu
 | I want to | Edit this |
 |---|---|
 | ✍️ [Write an article](#%EF%B8%8F-write-an-article) | a new file in `_posts/` |
-| 📄 [Add a job, skill or degree](#-add-a-job-to-the-cv) | `_data/cv.yml` |
-| 💼 [Add a project](#-add-a-project) | `_data/projects.yml` |
+| 📄 [Add a job, project, skill or degree](#-add-a-job-to-the-cv) | `_data/cv.yml` |
 | 🧠 [Update "Now"](#-update-now) | `_data/now.yml` |
 | ✉️ [Change my email or links](#%EF%B8%8F-change-links-and-the-menu) | `_data/links.yml` |
 | 🧭 [Change the menu or add a page](#%EF%B8%8F-change-links-and-the-menu) | `_data/navigation.yml`, `_pages/` |
@@ -79,26 +78,7 @@ In `_data/cv.yml`, add it right below `jobs:`, so the newest comes first:
           - Another one, with a number if you have it.
 ```
 
-Skills and education are further down in the same file. For a PDF, open the CV page and select the print button. After adding a job, check that it still fits on 2 pages.
-
-## 💼 Add a project
-
-In `_data/projects.yml`, the order is the order on the Work page. The first three also show on Home.
-
-```yaml
-- id: example
-  name: Example platform
-  company: Example GmbH
-  dates: 2028 to present
-  role: Designed the platform and its API
-  summary: A platform for online orders, used by 2 million people.
-  points:
-    - What you did.
-    - What got better.
-  tools: Java, Spring Boot, PostgreSQL
-```
-
-`role` is one short line on what you did. It also shows on Home. `id` is one word in small letters. It is used in the address `/work/#example` and in the command `work example`.
+A job can have several projects: copy the lines from `- name:` down for each one. Skills and education are further down in the same file. For a PDF, open the CV page and select the print button. After adding a job, check that it still fits on 2 pages.
 
 ## 🧠 Update "Now"
 
@@ -196,9 +176,9 @@ Then open <http://localhost:4000>. Most changes show after you reload the page. 
 
 | Folder | What's inside |
 |---|---|
-| `_data/` | Content you change often: CV, projects, links, menu, themes |
+| `_data/` | Content you change often: CV, links, menu, themes |
 | `_posts/` | Articles |
-| `_pages/` | Blog, Work, CV, About and Contact |
+| `_pages/` | Blog, CV, About and Contact |
 | `_layouts/`, `_includes/` | How pages are put together |
 | `_plugins/` | Contents lists and clickable pictures in articles |
 | `assets/` | Styles, fonts, pictures and the command box script |

@@ -44,17 +44,10 @@
 :is([data-style="terminal"], [data-style="desktop"]) .cv-side dl { margin-top: 0; }
 @media (max-width: 800px) { :is([data-style="terminal"], [data-style="desktop"]) .cv { grid-template-columns: minmax(0, 1fr); } }
 
-/* Work: the project name is in the frame, so the rest starts at the top */
-[data-style="terminal"] .project { padding-top: 30px; }
-[data-style="desktop"] .project { padding-top: calc(var(--bar) + 22px); }
-:is([data-style="terminal"], [data-style="desktop"]) .project .role { margin-top: 4px; }
-[data-style="desktop"] .project { border: 2px solid; border-color: var(--raised); }
-:is([data-style="terminal"], [data-style="desktop"]) .project h2 { grid-area: auto; }
 @media (max-width: 600px) {
   [data-style="terminal"] .window { padding-inline: 16px; }
   [data-style="terminal"] .window { padding-top: 18px; }
   [data-style="terminal"] .window > h2:first-child { position: static; padding: 0; background: none; } /* long names need the room */
-  [data-style="terminal"] .project .role { margin-top: 8px; }
   [data-style="desktop"] .window > h2:first-child { font-size: .95rem; }
 }
 
@@ -83,7 +76,6 @@
 }
 [data-style="desktop"] .shortcuts a:hover { text-decoration: underline; }
 [data-style="desktop"] .shortcuts a:focus-visible { outline-color: #fff; }
-:is([data-style="terminal"], [data-style="desktop"]) .columns { gap: 40px 32px; }
 :is([data-style="terminal"], [data-style="desktop"]) h2 + .facts { margin-top: 0; }
 :is([data-style="terminal"], [data-style="desktop"]) .facts div:first-child { padding-top: 0; border-top: 0; }
 @media (max-width: 600px) { [data-style="terminal"] h2 + .facts { margin-top: 10px; } }

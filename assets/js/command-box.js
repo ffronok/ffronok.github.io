@@ -46,17 +46,6 @@
     });
   }
 
-  commands.set('work', words => {
-    if (!words) {
-      choices(data.projects.map(p => button('work ' + p.id, p.name)));
-      return line('Pick one, or ', link('open the Work page', page('work').url), '.');
-    }
-    const found = search(data.projects, words, p => [p.id, p.name, p.company]);
-    if (found.length === 1) return showProject(found[0]);
-    if (found.length) return choices(found.map(p => button('work ' + p.id, p.name)));
-    suggest('work', words, data.projects);
-  });
-
   commands.set('contact', () => {
     for (const { name, text, url } of data.links) line(name + ': ', link(text, url));
     if (page('contact')) line(link('Open the Contact page', page('contact').url));
@@ -68,10 +57,11 @@
     });
   }
 
+  const listThemes = () => choices(data.themes.map(t => button('theme ' + t.id, t.name)));
   commands.set('theme', words => {
-    if (!words) return choices(data.themes.map(t => button('theme ' + t.id, t.name)));
-    const found = search(data.themes, words, t => [t.id, t.name]);
-    if (!found.length) return suggest('theme', words, data.themes);
+    if (!words) return listThemes();
+    const found = findThemes(words);
+    if (!found.length) return suggestTheme(words);
     // "theme retro" fits two themes, so each go moves on to the next one
     const now = found.findIndex(t => t.id === document.documentElement.dataset.theme);
     changeTheme(found[(now + 1) % found.length]);
@@ -80,7 +70,6 @@
   let last;
   commands.set('surprise me', () => {
     const ideas = [
-      ...data.projects.map(p => [p.id, () => showProject(p)]),
       ...data.articles.map(a => [a.url, () => line('An article to read: ', link(a.name, a.url))]),
       ...data.themes.filter(t => t.id !== document.documentElement.dataset.theme).map(t => [t.id, () => changeTheme(t)])
     ].filter(([id]) => id !== last);
@@ -93,16 +82,9 @@
 
   commands.set('help', () => {
     choices([...commands.keys()].filter(name => name !== 'help').map(name => button(name)));
-    line('Add a name to see more, such as ', button('work ' + data.projects[0].id), ' or ', button('theme dark'), '.');
+    line('To change the look, try ', button('theme dark'), '.');
   });
 
-  function showProject(p) {
-    line(element('strong', p.name));
-    line(p.company + ', ' + p.dates);
-    line(p.role);
-    line(p.tools);
-    line(link('Read more', page('work').url + '#' + p.id));
-  }
   function changeTheme(theme) {
     window.siteTheme.set(theme.id);
     line('Theme changed to ' + theme.name + '.');
@@ -111,13 +93,13 @@
   /* ---------- Finding what the visitor meant ---------- */
   const plain = text => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-  function search(items, words, fields) {
-    const exact = items.filter(item => plain(item.id) === plain(words));
+  function findThemes(words) {
+    const exact = data.themes.filter(t => plain(t.id) === plain(words));
     if (exact.length) return exact;
     const wanted = plain(words).split(' ').filter(Boolean);
-    return wanted.length ? items.filter(item => {
-      const text = plain(fields(item).join(' '));
-      return wanted.every(word => text.split(' ').some(part => part.startsWith(word)));
+    return wanted.length ? data.themes.filter(t => {
+      const parts = plain(t.id + ' ' + t.name).split(' ');
+      return wanted.every(word => parts.some(part => part.startsWith(word)));
     }) : [];
   }
 
@@ -136,12 +118,12 @@
     return best && best[0] <= Math.max(1, Math.floor(word.length / 2)) && best[0] <= 3 ? best[1] : null;
   }
 
-  function suggest(command, words, items) {
-    const names = new Map(items.flatMap(i => [i.id, ...plain(i.name).split(' ')].map(name => [name, i.id])));
+  function suggestTheme(words) {
+    const names = new Map(data.themes.flatMap(t => [t.id, ...plain(t.name).split(' ')].map(name => [name, t.id])));
     const guess = closest(plain(words), [...names.keys()]);
-    if (guess) return line('Did you mean ', button(command + ' ' + names.get(guess)), '?');
+    if (guess) return line('Did you mean ', button('theme ' + names.get(guess)), '?');
     line('I couldn’t find “' + words + '”. Here is what there is:');
-    choices(items.map(i => button(command + ' ' + i.id, i.name)));
+    listThemes();
   }
 
   /* ---------- Running a command ---------- */
@@ -156,11 +138,11 @@
     const [first, ...rest] = whole.split(' ');
     if (first === 'surprise') commands.get('surprise me')();
     else if (commands.has(whole)) commands.get(whole)('');
-    else if (rest.length && (first === 'work' || first === 'theme')) commands.get(first)(rest.join(' '));
+    else if (rest.length && first === 'theme') commands.get('theme')(rest.join(' '));
     else {
       const guess = closest(first, [...commands.keys()].map(name => name.split(' ')[0]));
       const full = guess === 'surprise' ? 'surprise me' : guess;
-      const extra = rest.length && (guess === 'work' || guess === 'theme') ? ' ' + rest.join(' ') : '';
+      const extra = rest.length && guess === 'theme' ? ' ' + rest.join(' ') : '';
       if (guess) line('Did you mean ', button(full + extra), '?');
       else line('I don’t know “' + typed + '”. Try ', button('help'), '.');
     }
@@ -204,7 +186,7 @@
   function complete(text) {
     const start = text.trimStart().toLowerCase();
     if (!start) return null;
-    const all = [...commands.keys(), ...data.projects.map(p => 'work ' + p.id), ...data.themes.map(t => 'theme ' + t.id)];
+    const all = [...commands.keys(), ...data.themes.map(t => 'theme ' + t.id)];
     const fits = all.filter(option => option.startsWith(start));
     if (!fits.length) return null;
     let shared = fits[0];

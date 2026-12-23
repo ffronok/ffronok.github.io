@@ -13,7 +13,7 @@
     </form>
   </div>
   <div class="chips">
-    {%- assign chips = "cv,work,blog,theme retro,surprise me" | split: "," %}
+    {%- assign chips = "cv,blog,about,theme retro,surprise me" | split: "," %}
     {%- for chip in chips %}
     <button type="button" data-command="{{ chip }}">{{ chip }}</button>
     {%- endfor %}
@@ -32,7 +32,6 @@
 {%- capture data -%}
 {
   "pages": [{% for item in site.data.navigation %}{ "name": {{ item.name | jsonify }}, "url": {{ item.url | relative_url | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
-  "projects": {{ site.data.projects | jsonify }},
   "now": {{ site.data.now | jsonify }},
   "links": {{ site.data.links | jsonify }},
   "themes": [{% for t in site.data.themes %}{ "id": {{ t[0] | jsonify }}, "name": {{ t[1].name | jsonify }}, "order": {{ t[1].order | default: 99 }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],

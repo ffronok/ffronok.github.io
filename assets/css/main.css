@@ -34,7 +34,7 @@ html:not([data-theme]) .theme-menu { display: none; } /* needs JavaScript */
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .site-footer p { margin: 0; }
 
-.window ~ :is(.window, .columns), .columns ~ .window { margin-top: 56px; }
+.window ~ .window { margin-top: 56px; }
 
 /* Soft color glow behind the top of Home */
 .home { --muted: var(--muted-on-glow); }
@@ -49,10 +49,7 @@ html:not([data-theme]) .theme-menu { display: none; } /* needs JavaScript */
 .hero .lead { color: var(--text); }
 .hero .button { margin-top: 22px; }
 .shortcuts, .whoami { display: none; } /* retro themes only */
-.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; }
-.columns .window { margin: 0; }
-.columns .window > p { margin: 14px 0 0; }
-.post-list.stacked li { flex-direction: column; gap: 2px; }
+.home .post-list + p { margin: 14px 0 0; }
 .facts { margin: 20px 0 0; }
 .facts div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
 .facts dt { font-weight: 600; }
@@ -137,16 +134,6 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 
 .lead { max-width: 36em; margin: 14px 0 0; color: var(--muted); font-size: 1.15rem; }
 
-/* Work */
-.project { display: grid; grid-template: auto 1fr / 280px minmax(0, 1fr); gap: 0 56px; padding-top: 34px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
-.window ~ .project { margin-top: 34px; }
-.project > div { grid-area: 1 / 2 / span 2; }
-.project .role { text-wrap: balance; }
-.project p { margin: 10px 0 0; max-width: 40em; }
-.project .meta:first-child { margin-top: 4px; }
-.project ul { margin: 10px 0 0; padding-inline-start: 20px; }
-.project li + li { margin-top: 4px; }
-
 /* CV */
 .cv { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 44px 64px; align-items: start; }
 .cv .window { margin: 0; }
@@ -167,11 +154,8 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 
 @media (max-width: 800px) {
   .cv { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .project, .columns { grid-template: none / minmax(0, 1fr); }
   .article { grid-template-columns: minmax(0, 1fr); }
   .article > .toc { grid-area: auto; position: static; }
-  .project > div { grid-area: auto; }
-  .project .meta:first-child { margin-top: 10px; }
 }
 @media (max-width: 600px) {
   .cv-head { grid-template-columns: 84px 1fr; gap: 18px; }

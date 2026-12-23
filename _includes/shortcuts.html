@@ -4,8 +4,6 @@
   <a href="{{ item.url | relative_url }}">
     <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" stroke="#000" stroke-width="2" stroke-linejoin="round">
       {%- case item.name %}
-      {%- when 'Work' %}
-      <path fill="none" stroke-width="4" d="M18 14V8h12v6"/><path fill="#c98a2b" d="M4 14h40v26H4z"/><path fill="#ffe08a" d="M20 23h8v7h-8z"/>
       {%- when 'About' %}
       <path fill="#1084d0" d="M8 44V33l8-5h16l8 5v11z"/><path fill="#ffd9a8" d="M16 7h16v17l-4 4h-8l-4-4z"/>
       {%- when 'Blog' %}
