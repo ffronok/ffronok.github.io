@@ -3,12 +3,12 @@ layout: default
 title: Travel
 description: "Where Farhan Fuad Ronok has travelled so far, on a map and year by year."
 ---
-{%- assign samples = site.data.travel | where: "sample", true %}
+{%- assign drafts = site.data.travel | where: "draft", true %}
 <section class="window" data-title="Travel">
   <h1>Travel</h1>
-  <p class="intro">Where we’ve been so far.<span class="needs-js"> Select a pin to read about the trip.</span></p>
-  {%- if samples.size > 0 %}
-  <p class="intro"><strong>These are example places.</strong> The real trips will replace them.</p>
+  <p class="intro">Where we’ve been so far.<span class="needs-js"> Select a pin to see the trip.</span></p>
+  {%- if drafts.size > 0 %}
+  <p class="intro"><strong>Preview:</strong> trips marked as a draft aren’t on the live site.</p>
   {%- endif %}
   {% include travel-map.html %}
 </section>
@@ -22,8 +22,10 @@ description: "Where Farhan Fuad Ronok has travelled so far, on a map and year by
       <ul>
         {%- for trip in year.items %}
         <li>
-          <h4>{{ trip.city | escape }}, {{ trip.country_name | escape }}</h4>
+          <h4>{{ trip.city | escape }}, {{ trip.country_name | escape }}{% if trip.draft %} (draft){% endif %}</h4>
+          {%- if trip.text %}
           <p>{{ trip.text | escape }}</p>
+          {%- endif %}
           {%- if trip.photo %}
           <img src="{{ trip.photo | prepend: '/assets/travel/' | relative_url }}" alt="{{ trip.city | escape }}, {{ trip.year }}" loading="lazy">
           {%- endif %}

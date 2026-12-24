@@ -1,5 +1,5 @@
 # Checks and prepares the trips in _data/travel.yml.
-# - The live site leaves out examples ("sample: true"). With no trips left, it has no Travel page or menu entry
+# - The live site leaves out drafts ("draft: true"). With no trips left, it has no Travel page or menu entry
 # - A mistake in a trip, or a photo that still says where it was taken, stops the build with a message
 
 module Travel
@@ -29,7 +29,7 @@ module Travel
     stop "entry #{number} should start with \"- city:\"" unless trip.is_a?(Hash)
     trip["country"] = "NO" if trip["country"] == false # plain NO means "no" in this kind of file
     name = "\"#{trip['city'] || "entry #{number}"}\""
-    missing = %w[city country year lat lon text].select { |field| trip[field].to_s.strip.empty? }
+    missing = %w[city country year lat lon].select { |field| trip[field].to_s.strip.empty? }
     stop "#{name} has no #{missing.join(', ')}" if missing.any?
 
     code = trip["country"].to_s.upcase
@@ -59,8 +59,8 @@ Jekyll::Hooks.register :site, :post_read do |site|
   trips.each.with_index(1) { |trip, number| Travel.check(trip, number, site) }
 
   if Jekyll.env == "production"
-    samples, trips = trips.partition { |trip| trip["sample"] }
-    unused = samples.map { |trip| trip["photo"] } - trips.map { |trip| trip["photo"] }
+    drafts, trips = trips.partition { |trip| trip["draft"] }
+    unused = drafts.map { |trip| trip["photo"] } - trips.map { |trip| trip["photo"] }
     site.static_files.reject! { |file| file.relative_path.start_with?("/assets/travel/") && unused.include?(file.name) }
   end
 

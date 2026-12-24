@@ -134,8 +134,9 @@
     if (!small || list[0] === places[0]) {
       const label = element('span', '', { className: 'label' });
       label.append(element('b', title), ' ', element('i', years(list)));
-      pin.append(label);
+      pin.append(' ', label);
     }
+    pin.dataset.count = list.length;
     pin.key = key;
     pins.set(key, pin);
     return pin;
@@ -184,7 +185,7 @@
     for (const { pin } of list) {
       const label = pin.querySelector('.label');
       if (!label) continue;
-      const looks = [[], ['flip'], ['short'], ['short', 'flip']].slice(0, pin.classList.contains('many') ? 2 : 4);
+      const looks = [[], ['flip'], ['short'], ['short', 'flip']].slice(0, pin.dataset.count > 2 ? 1 : pin.dataset.count > 1 ? 2 : 4); // "3 places" only reads well on the right
       const fits = looks.some(look => {
         pin.classList.remove('flip', 'short');
         pin.classList.add(...look);
@@ -217,7 +218,7 @@
       for (const visit of place.visits) {
         if (visit.photo) card.append(element('img', '', { src: root.dataset.photos + visit.photo, alt: `${place.city}, ${visit.year}` }));
         const text = element('p');
-        text.append(element('b', String(visit.year)), ' ' + visit.text);
+        text.append(element('b', String(visit.year)), visit.text ? ' ' + visit.text : '');
         card.append(text);
       }
     }
