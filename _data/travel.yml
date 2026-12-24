@@ -1,75 +1,121 @@
-# Your trips, for the map and list on the Travel page and the small map on Home.
-# One entry per visit. A place you visited twice gets two entries and one pin.
-# To say something about a trip, add a line such as:  text: One or two sentences.
-# "draft: true" keeps a trip off the live site. Anyone can still see it here on GitHub.
-- city: Rome
-  country: IT
-  year: 2026
-  lat: 41.89
-  lon: 12.51
-  draft: true
-- city: Venice
-  country: IT
-  year: 2026
-  lat: 45.44
-  lon: 12.33
-  draft: true
-- city: Pisa
-  country: IT
-  year: 2026
-  lat: 43.71
-  lon: 10.40
-  draft: true
+# Your trips, newest first. They appear on the Travel page and on Home.
+#
+# To add a trip, copy these three lines to the top of the list, without the "# ":
+#
+# - city: Prague
+#   country: Czechia
+#   year: 2026
+#
+# The site finds the position on the map itself. A text or photo is optional (see README.md).
+
 - city: Bled
-  country: SI
+  country: Slovenia
   year: 2026
-  lat: 46.37
-  lon: 14.11
-  draft: true
+
+- city: Obertraun
+  country: Austria
+  year: 2026
+  lat: 47.56
+  lon: 13.68
+
+- city: Vilnius
+  country: Lithuania
+  year: 2026
+
+- city: Frankfurt
+  country: Germany
+  year: 2026
+
 - city: Wolfenbüttel
-  country: DE
+  country: Germany
   year: 2026
-  lat: 52.16
-  lon: 10.54
-  draft: true
+
 - city: Stockholm
-  country: SE
+  country: Sweden
   year: 2026
-  lat: 59.33
-  lon: 18.07
-  draft: true
+
+- city: Pisa
+  country: Italy
+  year: 2026
+
+- city: Venice
+  country: Italy
+  year: 2026
+
+- city: Rome
+  country: Italy
+  year: 2026
+
 - city: Vienna
-  country: AT
+  country: Austria
   year: 2025
-  lat: 48.21
-  lon: 16.37
+
 - city: Bibinje
-  country: HR
+  country: Croatia
   year: 2025
-  lat: 44.07
-  lon: 15.28
+
+- city: Girona
+  country: Spain
+  year: 2025
+
 - city: Barcelona
-  country: ES
+  country: Spain
   year: 2025
-  lat: 41.39
-  lon: 2.16
+
+- city: Madrid
+  country: Spain
+  year: 2025
+
+- city: Bremen
+  country: Germany
+  year: 2025
+
 - city: Pirna
-  country: DE
+  country: Germany
   year: 2024
-  lat: 50.96
-  lon: 13.94
-- city: Paris
-  country: FR
+
+- city: Niedereschach
+  country: Germany
+  year: 2024
+
+- city: Frankfurt
+  country: Germany
+  year: 2024
+
+- city: Lagos
+  country: Portugal
+  year: 2024
+
+- city: Lisbon
+  country: Portugal
+  year: 2024
+
+- city: Heidelberg
+  country: Germany
+  year: 2024
+
+- city: Albstadt
+  country: Germany
   year: 2023
-  lat: 48.85
-  lon: 2.35
+
 - city: Felsőörs
-  country: HU
+  country: Hungary
   year: 2023
   lat: 47.02
   lon: 17.95
+
+- city: Budapest
+  country: Hungary
+  year: 2023
+
+- city: Paris
+  country: France
+  year: 2023
+
 - city: Villingen-Schwenningen
-  country: DE
+  country: Germany
   year: 2022
-  lat: 48.06
-  lon: 8.49
+
+- city: Berlin
+  country: Germany
+  year: 2022
