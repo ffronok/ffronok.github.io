@@ -83,24 +83,29 @@ A job can have several projects: copy the lines from `- name:` down for each one
 
 ## 🗺️ Add a trip
 
-In `_data/travel.yml`, add an entry for each visit. It appears on the map, in the list and, if it's the newest, on Home.
+1. [Open your list of trips](https://github.com/ffronok/ffronok.github.io/edit/main/_data/travel.yml)
+2. Add three lines at the top of the list
+3. Select **Commit changes**. The site updates itself in a few minutes
 
 ```yaml
-- city: Lisbon
-  country: PT
-  year: 2024
-  lat: 38.72
-  lon: -9.14
-  text: One or two sentences about the trip.
-  photo: lisbon.jpg
+- city: Prague
+  country: Czechia
+  year: 2026
 ```
 
-- **Country:** the two letters from `_data/countries.yml`
-- **lat and lon:** the position of the city. On [OpenStreetMap](https://www.openstreetmap.org/), right-click the city and select **Show address**. The first number is `lat`, the second is `lon`
-- **Text:** optional. Without it, the trip shows the place and year
-- **Photo:** optional. Put it in `assets/travel/`, at most 1200 pixels wide
-- **Order:** the newest year comes first by itself. Within a year, the order in the file counts
+The site finds the position on the map itself. A place you visited twice gets two entries and one pin. You can also add these lines to a trip:
+
+```yaml
+  text: One or two sentences about the trip.
+  photo: prague.jpg
+```
+
+- **Country:** the English name or the two letters, both from `_data/countries.yml`
+- **Photo:** put it in `assets/travel/`, at most 1200 pixels wide
+- **Order:** the newest year comes first by itself. Within a year, the order in the file counts, and Home shows the first trip
+- **Very small places:** if the site can't find one, add its position, such as `lat: 47.56` and `lon: 13.68`. On [OpenStreetMap](https://www.openstreetmap.org/), right-click the place and select **Show address**. The first number is `lat`, the second is `lon`. Do the same if the pin is at a different place with the same name
 - **Drafts:** add `draft: true` to keep a trip off the live site. It's still visible to anyone on GitHub. If every trip is a draft, the Travel page and its menu entry are hidden
+- **Mistakes:** if something is wrong, the live site stays as it is. The message under **Actions** on GitHub says what to change
 
 ⚠️ **Before you add a photo,** remove the place stored inside it, which can be as exact as a home address. On most phones, sharing a photo has an option to leave the location out. A screenshot of the photo works too. If a photo still has its place, the site doesn't update, but the photo is already public on GitHub, so check first.
 
@@ -212,4 +217,4 @@ Then open <http://localhost:4000>. Most changes show after you reload the page. 
 
 ## 📜 License
 
-The code is under the [MIT License](LICENSE). Each font's license is in `assets/fonts/`.
+The code is under the [MIT License](LICENSE). Each font's license is in `assets/fonts/`. The city positions in `tools/cities.tsv` come from [GeoNames](https://www.geonames.org) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
