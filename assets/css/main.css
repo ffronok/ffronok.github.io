@@ -134,6 +134,66 @@ div.highlight, .prose > pre { margin-block: 18px; padding: 16px 18px; background
 
 .lead { max-width: 36em; margin: 14px 0 0; color: var(--muted); font-size: 1.15rem; }
 
+/* Travel */
+.travel-map { position: relative; margin-top: 22px; }
+.travel-map:not(.ready) { display: none; } /* needs JavaScript */
+html:not([data-theme]) .needs-js { display: none; }
+.map { position: relative; height: clamp(400px, 62vh, 560px); overflow: hidden; background: var(--background); border: 1px solid var(--line); border-radius: var(--corners); }
+.map svg { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.map svg:active { cursor: grabbing; }
+.land { fill: color-mix(in srgb, var(--text) 9%, var(--background)); stroke: var(--background); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.land.visited { fill: color-mix(in srgb, var(--accent) 30%, var(--background)); }
+.pin { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; color: var(--text); font: 600 .92rem/1.2 var(--body-font); }
+button.pin { cursor: pointer; }
+.dot { display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid var(--background); border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.many .dot { width: 32px; height: 32px; }
+.pin.on .dot, .pin:hover .dot { box-shadow: 0 0 0 3px var(--accent); }
+.pin:focus-visible { outline: 0; }
+.pin:focus-visible .dot { outline: 3px solid var(--accent); outline-offset: 3px; }
+.label { position: absolute; left: 35px; top: 50%; padding: 1px 4px; transform: translateY(-50%); white-space: nowrap; background: color-mix(in srgb, var(--background) 82%, transparent); border-radius: 3px; }
+.many .label { left: 41px; }
+.flip .label { left: auto; right: 35px; }
+.many.flip .label { right: 41px; }
+.label i { color: var(--accent); font-style: normal; }
+.short .label b, .plain .label { display: none; }
+.map-buttons { position: absolute; inset: auto 12px 12px; display: flex; gap: 8px; pointer-events: none; }
+.map-buttons span { flex: 1; }
+.map-buttons button { min-width: 44px; min-height: 44px; padding: 0 14px; pointer-events: auto; white-space: nowrap; color: var(--text); background: var(--background); border: 1px solid var(--muted); border-radius: var(--corners); font: 500 .95rem var(--body-font); cursor: pointer; }
+.map-buttons [data-zoom] { padding: 0; font-size: 1.3rem; }
+.map-buttons :is([aria-pressed="true"], button:hover) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.card { position: absolute; top: 12px; left: 12px; width: 270px; max-height: calc(100% - 90px); overflow: auto; padding: 14px 16px 16px; background: var(--background); border: 1px solid var(--muted); border-radius: var(--corners); }
+.card.right { left: auto; right: 12px; }
+.card:focus { outline: 0; }
+.card h3 { padding-inline-end: 36px; }
+.card p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.card img { display: block; width: 100%; max-height: 240px; margin-top: 12px; object-fit: cover; border-radius: var(--corners); }
+.card p + h3 { margin-top: 16px; }
+.card .close { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; padding: 0; color: var(--text); background: none; border: 0; font: 1.4rem/1 var(--body-font); cursor: pointer; }
+.trips { margin-top: 18px; }
+.trips > section { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+.trips ul { display: grid; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.trips h4 { font-size: 1rem; }
+.trips p { margin: 4px 0 0; max-width: 40em; overflow-wrap: anywhere; }
+.trips img { display: block; width: 100%; max-width: 360px; margin-top: 12px; border-radius: var(--corners); }
+.travel-home { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: center; margin-top: 18px; }
+.travel-home > :last-child:first-child { grid-column: 1 / -1; }
+.travel-home p { margin: 2px 0 0; }
+.travel-home p:last-child { margin-top: 14px; }
+.travel-map.small { margin: 0; }
+.small .map { height: 260px; }
+.small .map svg { cursor: default; touch-action: auto; }
+.small .dot { width: 14px; height: 14px; }
+@media (max-width: 700px) {
+  .card, .card.right { position: relative; inset: auto; width: auto; max-height: none; margin-top: 12px; }
+  .travel-map:not(.small) .map { height: 380px; }
+  .map-buttons button { padding-inline: 10px; }
+  .card img { max-height: 320px; }
+  .trips > section, .travel-home { grid-template-columns: minmax(0, 1fr); }
+  .travel-home { gap: 16px; }
+  .small .map { height: 220px; }
+}
+@media print { .travel-map { display: none; } }
+
 /* CV */
 .cv { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 44px 64px; align-items: start; }
 .cv .window { margin: 0; }

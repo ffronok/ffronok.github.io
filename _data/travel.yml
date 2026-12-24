@@ -1,0 +1,60 @@
+# Your trips, for the map and list on the Travel page and the small map on Home.
+# One entry per visit. A place you visited twice gets two entries and one pin.
+# "sample: true" marks an example. The live site leaves examples out, so delete them when you add real trips.
+- city: Istanbul
+  country: TR
+  year: 2025
+  lat: 41.01
+  lon: 28.98
+  text: One or two sentences about the trip.
+  sample: true
+- city: Rome
+  country: IT
+  year: 2024
+  lat: 41.90
+  lon: 12.50
+  text: One or two sentences about the trip.
+  photo: sample-photo.svg
+  sample: true
+- city: Prague
+  country: CZ
+  year: 2023
+  lat: 50.08
+  lon: 14.44
+  text: One or two sentences about the trip.
+  sample: true
+- city: Vienna
+  country: AT
+  year: 2023
+  lat: 48.21
+  lon: 16.37
+  text: One or two sentences about the trip.
+  sample: true
+- city: Paris
+  country: FR
+  year: 2023
+  lat: 48.86
+  lon: 2.35
+  text: One or two sentences about the trip.
+  sample: true
+- city: Barcelona
+  country: ES
+  year: 2022
+  lat: 41.39
+  lon: 2.17
+  text: One or two sentences about the trip.
+  sample: true
+- city: Berlin
+  country: DE
+  year: 2022
+  lat: 52.52
+  lon: 13.40
+  text: One or two sentences about the trip.
+  sample: true
+- city: Rome
+  country: IT
+  year: 2019
+  lat: 41.90
+  lon: 12.50
+  text: One or two sentences about the first visit.
+  sample: true

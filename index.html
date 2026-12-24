@@ -17,6 +17,21 @@ layout: default
   {% include post-list.html posts=site.posts limit=3 %}
   <p><a href="{{ '/blog/' | relative_url }}">See all articles</a></p>
 </section>
+{%- if site.data.travel.size > 0 %}
+{%- assign latest = site.data.travel | first %}
+<section class="window">
+  <h2>Travel</h2>
+  <div class="travel-home">
+    {% include travel-map.html small=true %}
+    <div>
+      <p class="meta">Latest trip</p>
+      <h3>{{ latest.city | escape }}, {{ latest.country_name | escape }}</h3>
+      <p class="meta">{{ latest.year }}{% if latest.sample %} (example){% endif %}</p>
+      <p><a href="{{ '/travel/' | relative_url }}">See all trips</a></p>
+    </div>
+  </div>
+</section>
+{%- endif %}
 {%- if site.data.now.size > 0 %}
 <section class="window">
   <h2>Now</h2>

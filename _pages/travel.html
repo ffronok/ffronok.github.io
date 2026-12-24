@@ -1,0 +1,36 @@
+---
+layout: default
+title: Travel
+description: "Where Farhan Fuad Ronok has travelled so far, on a map and year by year."
+---
+{%- assign samples = site.data.travel | where: "sample", true %}
+<section class="window" data-title="Travel">
+  <h1>Travel</h1>
+  <p class="intro">Where we’ve been so far.<span class="needs-js"> Select a pin to read about the trip.</span></p>
+  {%- if samples.size > 0 %}
+  <p class="intro"><strong>These are example places.</strong> The real trips will replace them.</p>
+  {%- endif %}
+  {% include travel-map.html %}
+</section>
+<section class="window">
+  <h2>All trips</h2>
+  {%- assign years = site.data.travel | group_by: "year" %}
+  <div class="trips">
+    {%- for year in years %}
+    <section>
+      <h3>{{ year.name }}</h3>
+      <ul>
+        {%- for trip in year.items %}
+        <li>
+          <h4>{{ trip.city | escape }}, {{ trip.country_name | escape }}</h4>
+          <p>{{ trip.text | escape }}</p>
+          {%- if trip.photo %}
+          <img src="{{ trip.photo | prepend: '/assets/travel/' | relative_url }}" alt="{{ trip.city | escape }}, {{ trip.year }}" loading="lazy">
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+</section>
