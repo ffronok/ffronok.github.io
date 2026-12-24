@@ -127,7 +127,7 @@ noscript .window { margin-top: 56px; }
 .prose > * + h2 { margin-top: 44px; }
 .prose > * + h3, .prose > * + h4 { margin-top: 30px; }
 .prose img { display: block; border: 1px solid var(--line); border-radius: var(--corners); }
-.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; }
 .prose th, .prose td { padding: 8px 14px; border: 1px solid var(--line); text-align: start; }
 .prose blockquote { margin-inline: 0; padding-inline-start: 18px; border-inline-start: 3px solid var(--line); color: var(--muted); }
 code, pre { font-family: var(--code-font); font-size: .88em; }
