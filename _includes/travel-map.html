@@ -1,0 +1,21 @@
+{%- comment -%}
+  The travel map. Usage: include travel-map.html, or with small=true for the simple one on Home.
+  The trips come from _data/travel.yml, and assets/js/travel-map.js draws them.
+{%- endcomment -%}
+<div class="travel-map{% if include.small %} small{% endif %}" id="travel-map" data-world="{{ '/assets/travel/world.json' | relative_url }}" data-photos="{{ '/assets/travel/' | relative_url }}"{% if include.small %} aria-hidden="true"{% endif %}>
+  <div class="map">
+    <svg aria-hidden="true"></svg>
+    <div class="pins"></div>
+    {%- unless include.small %}
+    <div class="map-buttons" role="group" aria-label="Map view">
+      <button type="button" data-view="trips" aria-pressed="true">My trips</button>
+      <button type="button" data-view="world" aria-pressed="false">World</button>
+      <span></span>
+      <button type="button" data-zoom="2" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="0.5" aria-label="Zoom out">−</button>
+    </div>
+    {%- endunless %}
+  </div>
+</div>
+<script type="application/json" id="travel-data">{{ site.data.travel | jsonify | replace: "</", "<\/" }}</script>
+<script src="{{ '/assets/js/travel-map.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

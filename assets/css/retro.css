@@ -55,6 +55,16 @@
 :is([data-style="terminal"], [data-style="desktop"]) .window > h2:first-child + :is(.intro, .tags) { margin-top: 0; }
 @media (max-width: 600px) { [data-style="terminal"] .window > h2:first-child + :is(.intro, .tags, article, dl) { margin-top: 10px; } }
 
+/* Travel */
+[data-style="terminal"] .land { stroke: var(--line); }
+[data-style="desktop"] .land { stroke: #8a8a8a; }
+[data-style="desktop"] .map { background: #fff; border: 2px solid; border-color: #555 #fff #fff #555; }
+[data-style="desktop"] :is(.map-buttons button, .card) { border: 2px solid; border-color: var(--raised); }
+[data-style="desktop"] .map-buttons [aria-pressed="true"] { border-color: #333 #fff #fff #333; }
+:is([data-style="terminal"], [data-style="desktop"]) h2 + :is(.trips, .travel-home) { margin-top: 0; }
+:is([data-style="terminal"], [data-style="desktop"]) .trips > section:first-child { padding-top: 0; border-top: 0; }
+@media (max-width: 600px) { [data-style="terminal"] h2 + :is(.trips, .travel-home) { margin-top: 14px; } }
+
 /* Command box: part of the terminal itself, or a black prompt window on the desktop */
 [data-style="terminal"] .command { --screen: transparent; --screen-text: var(--text); --screen-prompt: var(--muted); --screen-command: var(--accent); }
 [data-style="terminal"] .screen { padding: 0; border: 0; font-family: var(--body-font); }

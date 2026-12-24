@@ -8,6 +8,7 @@ My personal site, built with [Jekyll](https://jekyllrb.com/) and hosted on GitHu
 |---|---|
 | ✍️ [Write an article](#%EF%B8%8F-write-an-article) | a new file in `_posts/` |
 | 📄 [Add a job, project, skill or degree](#-add-a-job-to-the-cv) | `_data/cv.yml` |
+| 🗺️ [Add a trip](#%EF%B8%8F-add-a-trip) | `_data/travel.yml` |
 | 🧠 [Update "Now"](#-update-now) | `_data/now.yml` |
 | ✉️ [Change my email or links](#%EF%B8%8F-change-links-and-the-menu) | `_data/links.yml` |
 | 🧭 [Change the menu or add a page](#%EF%B8%8F-change-links-and-the-menu) | `_data/navigation.yml`, `_pages/` |
@@ -79,6 +80,31 @@ In `_data/cv.yml`, add it right below `jobs:`, so the newest comes first:
 ```
 
 A job can have several projects: copy the lines from `- name:` down for each one. Skills and education are further down in the same file. For a PDF, open the CV page and select the print button. After adding a job, check that it still fits on 2 pages.
+
+## 🗺️ Add a trip
+
+In `_data/travel.yml`, add an entry for each visit. It appears on the map, in the list and, if it's the newest, on Home.
+
+```yaml
+- city: Lisbon
+  country: PT
+  year: 2024
+  lat: 38.72
+  lon: -9.14
+  text: One or two sentences about the trip.
+  photo: lisbon.jpg
+```
+
+- **Country:** the two letters from `_data/countries.yml`
+- **lat and lon:** the position of the city. On [OpenStreetMap](https://www.openstreetmap.org/), right-click the city and select **Show address**. The first number is `lat`, the second is `lon`
+- **Text:** optional. Without it, the trip shows the place and year
+- **Photo:** optional. Put it in `assets/travel/`, at most 1200 pixels wide
+- **Order:** the newest year comes first by itself. Within a year, the order in the file counts
+- **Drafts:** add `draft: true` to keep a trip off the live site. It's still visible to anyone on GitHub. If every trip is a draft, the Travel page and its menu entry are hidden
+
+⚠️ **Before you add a photo,** remove the place stored inside it, which can be as exact as a home address. On most phones, sharing a photo has an option to leave the location out. A screenshot of the photo works too. If a photo still has its place, the site doesn't update, but the photo is already public on GitHub, so check first.
+
+⚠️ **Add trips only after you're back,** so the site never shows when you're away.
 
 ## 🧠 Update "Now"
 
