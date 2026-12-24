@@ -1,0 +1,101 @@
+# Everything on the CV page. Put your newest job first.
+name: Md. Farhan Fuad Ronok
+title: Software Engineer
+location: Nuremberg, Germany
+
+jobs:
+  - role: Senior Consultant (external)
+    company: Infosys/SAP
+    dates: January 2024 to present
+    projects:
+      - name: Next generation payroll platform
+        tools: Java 21, Spring Boot, Maven, JPA, SAP HANA, event-driven microservices, CQRS, CI/CD
+        points:
+          - Work on a multi-tenant platform that is already used by clients in different countries.
+          - Added advanced file upload to the core payroll microservices, streamlining payroll calculations and data handling.
+          - Write complex business logic for payroll.
+          - Resolve defect tickets, support colleagues with customer defects, and talk directly with customers about their issues.
+          - Introduce new AI workflows into our development process.
+          - Monitor services and business processes daily to keep operations reliable.
+          - Carried out several adoption initiatives to improve platform efficiency and user engagement.
+
+  - role: Backend Engineer
+    company: Elinvar GmbH
+    dates: June 2022 to December 2023
+    projects:
+      - name: Elinvar platform
+        tools: Spring Boot, PostgreSQL, Docker, Git
+        points:
+          - Computed financial data, such as assets under management and performance, for near real-time web apps.
+          - Converted a monolithic system into microservices based on business requirements.
+          - Added features and refactored the existing codebase.
+
+  - role: Analyst Programmer
+    company: SynesisIT Limited
+    dates: April 2020 to March 2022
+    projects:
+      - name: Contact center
+        tools: Asterisk, Spring Boot, MySQL NDB Cluster, RabbitMQ
+        points:
+          - Used Asterisk-Java to reduce CPU load on the telephony server, supporting up to 800 concurrent calls.
+          - Analyzed voice packets in Wireshark to keep VoIP and data traffic from interfering.
+          - Built for Bangladesh's national health service, which offers remote diagnosis by teleconference to more than 30 million rural people.
+      - name: SMS gateway
+        tools: Spring Boot, Spring Cloud, MongoDB, RabbitMQ, Docker, Git
+        points:
+          - Designed a scalable, redundant platform that sends more than 50,000 messages a day.
+          - Developed the REST API for third-party integration, almost 5,000 lines of code.
+      - name: Convey meeting platform
+        tools: Spring Boot, Spring Cloud, Redis, Docker, Git
+        points:
+          - Designed a highly available connector between two services.
+          - Used Redis Cluster to increase throughput and reduce latency.
+          - More than 300 people can hold meetings on the platform.
+
+  - role: Senior Programmer
+    company: SynesisIT Limited
+    dates: April 2018 to April 2020
+    projects:
+      - name: National health call center (16263)
+        tools: Laravel, Asterisk, Vue.js, MySQL
+        points:
+          - Designed and developed the CRM and e-prescription subsystems, used by more than 200 agents in five call centers.
+          - Around 5 million users received e-prescriptions on their phones.
+      - name: SHOJON, Bangladesh government
+        tools: Laravel, MySQL, Nginx, Git
+        points:
+          - Developed the live call dashboard and calling system.
+          - Contributed more than 6,000 lines of code to the reporting module.
+      - name: Performance and automation
+        points:
+          - Cut database query time for data visualization by 70% through indexing.
+          - Automated call center deployment and production database backups with Bash.
+
+  - role: Assistant Programmer
+    company: SynesisIT Limited
+    dates: April 2016 to April 2018
+    projects:
+      - points: # no project name needed
+          - Developed the real-time prescription view for call center agents.
+          - Developed a call center dashboard showing live backend data.
+
+skills:
+  - group: Languages
+    items: Java, JavaScript
+  - group: Databases
+    items: SAP HANA, MySQL, PostgreSQL, MongoDB
+  - group: Frameworks
+    items: Spring Boot, Hibernate, Asterisk, Laravel, Vue.js
+  - group: Tools
+    items: Docker, Redis, RabbitMQ, Vim, Git, Wireshark
+  - group: Architecture
+    items: Microservices, SOA, CQRS
+  - group: Concepts
+    items: Data structures and algorithms, object-oriented programming, computer networking, scripting
+  - group: Ways of working
+    items: Kanban, Scrum
+
+education:
+  - degree: B.Sc. in Computer Science and Engineering
+    school: Ahsanullah University of Science and Technology
+    dates: April 2012 to April 2016

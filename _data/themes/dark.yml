@@ -1,0 +1,14 @@
+name: Dark
+order: 2
+mode: dark
+background: "#15161a"
+text: "#eceae4"
+muted: "#a6a9b3"
+line: "#33353d"
+accent: "#9db4ff"
+heading_font: Space Grotesk
+body_font: Inter
+corners: 8px
+soft: "#1f2127"
+on_accent: "#15161a"
+glow: ["#27409b", "#74312b", "#574219", "#1c4a6b"]

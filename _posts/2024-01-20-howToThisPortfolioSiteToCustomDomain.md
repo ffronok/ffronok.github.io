@@ -1,5 +1,6 @@
 ---
 title:  Build and host portfolio site with jekyll chirpy - Part 4 | Set Custom Domain
+description: Connect your own web address to a site on GitHub Pages.
 date: 2024-01-20 12:34:27 -500
 categories: [portfolio]
 tags: [portfolio,personal site,cv,domain,hosting,custom]

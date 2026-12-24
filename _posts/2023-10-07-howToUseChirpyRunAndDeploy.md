@@ -1,5 +1,6 @@
 ---
 title:  Build and host portfolio site with jekyll chirpy - Part 2 | Setup Chirpy and run locally
+description: Create the site, write a first post and publish it.
 date: 2023-10-07 12:34:27 -500
 categories: [portfolio]
 tags: [portfolio,personal site,cv]

@@ -1,0 +1,23 @@
+# Fonts that themes can use. A font only downloads when the chosen theme needs it.
+# To add one: put the .woff2 file in assets/fonts/ and copy an entry below.
+- name: Inter
+  fallback: system-ui, sans-serif
+  files:
+    - { file: inter.woff2, weight: 100 900 }
+- name: Space Grotesk
+  fallback: system-ui, sans-serif
+  files:
+    - { file: space-grotesk.woff2, weight: 300 700 }
+- name: VT323
+  fallback: ui-monospace, Consolas, monospace
+  files:
+    - { file: vt323.woff2, weight: 400 }
+- name: IBM Plex Sans
+  fallback: Arial, sans-serif
+  files:
+    - { file: ibm-plex-sans-400.woff2, weight: 400 }
+    - { file: ibm-plex-sans-700.woff2, weight: 700 }
+- name: Pixelify Sans
+  fallback: Arial, sans-serif
+  files:
+    - { file: pixelify-sans.woff2, weight: 400 700 }

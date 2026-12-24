@@ -1,0 +1,13 @@
+# Contact links, shown on the Contact page, at the bottom of every page and in the command box.
+- name: Email
+  url: mailto:ffronok@gmail.com
+  text: ffronok@gmail.com
+- name: LinkedIn
+  url: https://www.linkedin.com/in/ffronok/
+  text: linkedin.com/in/ffronok
+- name: GitHub
+  url: https://github.com/ffronok
+  text: github.com/ffronok
+- name: Medium
+  url: https://ffronok.medium.com/
+  text: ffronok.medium.com

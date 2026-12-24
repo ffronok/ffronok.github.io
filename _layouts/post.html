@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{%- include find-series.html post=page -%}
+<article class="window article" data-title="Article">
+  <header class="post-header">
+    {%- if series %}
+    <p class="meta">{{ series.name }}, part {{ part_number }} of {{ series.parts.size }}</p>
+    {%- endif %}
+    <h1>{{ page.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>
+      {%- if page.last_modified_at %}, updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%-d %B %Y' }}</time>{% endif %}
+    </p>
+  </header>
+  {%- if page.headings.size > 1 %}
+  <nav class="toc" aria-labelledby="toc-title">
+    <p id="toc-title">On this page</p>
+    <ul>
+      {%- for heading in page.headings %}
+      <li><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
+  <div class="prose">
+{{ content }}
+  </div>
+  <footer>
+    {%- if series %}
+    <nav class="parts" aria-label="More in this series">
+      {%- if previous_part %}{% assign other = site.posts | where: 'slug', previous_part | first %}
+      <a href="{{ other.url | relative_url }}"><span>Previous part</span> {{ other.title }}</a>
+      {%- endif %}
+      {%- if next_part %}{% assign other = site.posts | where: 'slug', next_part | first %}
+      <a class="next" href="{{ other.url | relative_url }}"><span>Next part</span> {{ other.title }}</a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+    {%- if page.comments %}
+    <div class="comments">
+{{ page.comments }}
+    </div>
+    {%- endif %}
+  </footer>
+</article>

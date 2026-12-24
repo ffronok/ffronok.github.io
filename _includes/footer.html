@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© {{ site.time | date: '%Y' }} {{ site.short_name }}</p>
+    <ul>
+      {%- for link in site.data.links %}
+      <li><a href="{{ link.url }}">{{ link.name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</footer>

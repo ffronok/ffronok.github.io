@@ -1,0 +1,37 @@
+---
+# Built from _data/themes/ and _data/fonts.yml. Change those files, not this one.
+---
+{%- for font in site.data.fonts %}{% for f in font.files %}
+@font-face {
+  font-family: "{{ font.name }}";
+  src: url("{{ f.file | prepend: '/assets/fonts/' | relative_url }}") format("woff2");
+  font-weight: {{ f.weight }};
+  font-display: swap;
+}
+{%- endfor %}{% endfor %}
+
+:root {
+{% assign vars = site.data.themes[site.default_theme] %}{% include theme-vars.css theme=vars %}
+}
+{%- if site.dark_theme %}
+
+/* Without JavaScript, devices in dark mode still get the dark theme. */
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+{% assign vars = site.data.themes[site.dark_theme] %}{% include theme-vars.css theme=vars %}
+}
+}
+{%- endif %}
+{%- for theme in site.data.themes %}
+
+[data-theme="{{ theme[0] }}"] {
+{% assign vars = theme[1] %}{% include theme-vars.css theme=vars %}
+}
+{%- endfor %}
+
+/* Pages always print in this theme. */
+@media print {
+:root:root:root {
+{% assign vars = site.data.themes[site.print_theme] %}{% include theme-vars.css theme=vars %}
+}
+}

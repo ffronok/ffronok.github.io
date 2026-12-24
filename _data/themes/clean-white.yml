@@ -1,0 +1,21 @@
+# To make your own theme, copy this file, give it a new name and change the values.
+# It joins the theme menu by itself. Check it with: ruby tools/check_contrast.rb
+name: Clean white
+order: 1                       # position in the menu
+mode: light                    # light or dark
+background: "#ffffff"
+text: "#17150f"
+muted: "#5b5f69"               # dates and less important text
+line: "#dfe1e6"                # thin lines and borders
+accent: "#1f3fae"              # links and buttons
+heading_font: Space Grotesk    # a name from _data/fonts.yml
+body_font: Inter
+corners: 8px                   # 0px for square corners
+
+# Optional. Leave any of these out if you don't need them.
+soft: "#f3f4f7"                # background behind code
+on_accent: "#ffffff"           # text on buttons
+glow: ["#a9c0ff", "#ffc3b0", "#ffe3a3", "#c9e4ff"]   # four soft colors on Home
+# text_size: 1.2               # makes all text bigger or smaller, 1 is normal
+# background_image: /assets/img/my-picture.jpg
+# style: plain                 # plain, terminal or desktop

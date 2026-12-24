@@ -1,0 +1,6 @@
+# The "Now" section on Home, and the answer to "now" in the command box.
+# Add, change or remove lines as you like. With no lines left, the section disappears.
+- label: Exploring
+  text: Multi-agent orchestration, where several AI agents work together on one task
+- label: Learning
+  text: Context management, so each agent gets the right information at the right time

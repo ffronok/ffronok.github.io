@@ -1,0 +1,9 @@
+# The top menu, in order. Each page needs a name and an address.
+- name: Blog
+  url: /blog/
+- name: CV
+  url: /cv/
+- name: About
+  url: /about/
+- name: Contact
+  url: /contact/

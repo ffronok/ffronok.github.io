@@ -1,0 +1,8 @@
+# Articles that belong together. Each one shows "part 2 of 4" and links to the parts around it.
+# A part is the article's file name without the date and .md.
+- name: Build your own portfolio site
+  parts:
+    - howToCreateThisBlog
+    - howToUseChirpyRunAndDeploy
+    - howToAddCommentSectionWithGiscuss
+    - howToThisPortfolioSiteToCustomDomain

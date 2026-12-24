@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<section class="window" data-title="{{ page.title | escape }}">
+<h1>Articles about {{ page.title }}</h1>
+{% include post-list.html posts=page.posts %}
+<p><a href="{{ '/blog/' | relative_url }}">All articles</a></p>
+</section>

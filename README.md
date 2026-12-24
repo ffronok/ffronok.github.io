@@ -1,45 +1,189 @@
-# Chirpy Starter [![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)](https://rubygems.org/gems/jekyll-theme-chirpy) [![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+# www.ffronok.dev
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders `/_data`, `/_layouts`, `/_includes`, `/_sass` and `/assets`, as well as a small part of options of the `/_config.yml` file from the theme's gem. If you have ever installed this theme gem, you can use the command `bundle info --path jekyll-theme-chirpy` to locate these files.
+My personal site, built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being able to enjoy the out-of-the-box experience when using feature-rich themes.
+## 📍 What do you want to change?
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your Jekyll site. The following is a list of targets:
+| I want to | Edit this |
+|---|---|
+| ✍️ [Write an article](#%EF%B8%8F-write-an-article) | a new file in `_posts/` |
+| 📄 [Add a job, project, skill or degree](#-add-a-job-to-the-cv) | `_data/cv.yml` |
+| 🧠 [Update "Now"](#-update-now) | `_data/now.yml` |
+| ✉️ [Change my email or links](#%EF%B8%8F-change-links-and-the-menu) | `_data/links.yml` |
+| 🧭 [Change the menu or add a page](#%EF%B8%8F-change-links-and-the-menu) | `_data/navigation.yml`, `_pages/` |
+| 🎨 [Create or change a theme](#-create-a-theme) | `_data/themes/` |
+| 👋 Change the intro on Home | `index.html` |
+| 📝 Change the About text | `_pages/about.md` |
+| 🔍 Change the text shown in search results | `description` in `_config.yml`, or at the top of a page |
+
+The command box on Home updates itself from the same files.
+
+## 🚀 How to publish a change
+
+1. Open the file on GitHub and select the pencil (✏️ Edit this file)
+2. Make your change and select **Commit changes**
+3. The site updates in a few minutes. The **Actions** tab shows ✅ when it's live, or ❌ if something is wrong. After an ❌ the site stays as it was
+
+⚠️ **This project is public.** Never add a phone number, home address or other private details, not even for a moment: old versions stay visible.
+
+**Three rules for `.yml` files**
+- Use spaces at the start of a line, never tabs, and line things up as in the examples
+- Put text in quotes if it contains a colon followed by a space: `"Java: ten years later"`
+- Lines starting with `#` are notes and don't show on the site
+
+## ✍️ Write an article
+
+Create a file in `_posts/` named with the date and a short name, such as `2027-01-15-handling-800-calls.md`. This one gets the address `/posts/handling-800-calls/`.
+
+```markdown
+---
+title: Handling 800 calls at the same time
+description: How we built a contact center with Asterisk and Spring Boot.
+date: 2027-01-15 09:00:00 +0100
+---
+
+Start with one or two sentences on what the reader will learn.
+
+## The problem
+
+Normal text, **bold text** and a [link](https://www.asterisk.org/).
+
+![Diagram of the call flow](/assets/img/handling-800-calls/diagram.png)
+
+{% include comment.html %}
+```
+
+- **Description:** one sentence, shown on the Blog page and in search results
+- **Contents list:** made from your `##` headings when there are at least two
+- **Pictures:** upload them to `assets/img/` first. The text in `[ ]` describes the picture for people who can't see it
+- **Comments:** the last line adds the comment box. Leave it out for an article without comments
+- **Date:** an article dated in the future stays hidden, and only appears with the first change you publish after that date
+- **Don't rename a published file.** Its address would change, and links and comments would be lost
+
+To connect articles into a series, with links to the previous and next part, add them to `_data/series.yml`.
+
+## 📄 Add a job to the CV
+
+In `_data/cv.yml`, add it right below `jobs:`, so the newest comes first:
+
+```yaml
+  - role: Senior Backend Engineer
+    company: Example GmbH
+    dates: January 2028 to present
+    projects:
+      - name: Example platform
+        tools: Java, Spring Boot, PostgreSQL
+        points:
+          - One thing you built or improved.
+          - Another one, with a number if you have it.
+```
+
+A job can have several projects: copy the lines from `- name:` down for each one. Skills and education are further down in the same file. For a PDF, open the CV page and select the print button. After adding a job, check that it still fits on 2 pages.
+
+## 🧠 Update "Now"
+
+In `_data/now.yml`, use as many lines as you like. If you remove them all, the section disappears.
+
+```yaml
+- label: Reading
+  text: The name of a book
+```
+
+## ✉️ Change links and the menu
+
+**Links** are in `_data/links.yml`. They show on the Contact page, at the bottom of every page and in the command box.
+
+```yaml
+- name: YouTube
+  url: https://www.youtube.com/
+  text: youtube.com
+```
+
+**A new page** is a file in `_pages/`. For example, `_pages/uses.md` gets the address `/uses/`:
+
+```markdown
+---
+title: Uses
+description: The tools I work with.
+---
+
+Your text here.
+```
+
+**To show it in the menu**, add it to `_data/navigation.yml`:
+
+```yaml
+- name: Uses
+  url: /uses/
+```
+
+Keep the menu short, so it fits on one line on phones.
+
+## 🎨 Create a theme
+
+Create a file in `_data/themes/`, such as `forest.yml`. It joins the theme menu and the command box by itself.
+
+```yaml
+name: Forest
+order: 5                       # position in the menu
+mode: light                    # light or dark
+background: "#f6f8f3"
+text: "#16210f"
+muted: "#4d5a45"               # dates and less important text
+line: "#d3dacb"                # thin lines and borders
+accent: "#22662f"              # links and buttons
+heading_font: Space Grotesk    # a name from _data/fonts.yml
+body_font: Inter
+corners: 8px                   # 0px for square corners
+
+# Optional, leave out what you don't need
+glow: ["#cfe8c4", "#f3e6b3", "#d5ead0", "#c4e3dc"]   # four soft colors on Home
+text_size: 1                   # 1.1 makes all text a little bigger
+style: plain                   # plain, terminal or desktop
+# background_image: /assets/img/my-picture.jpg
+```
+
+- **Colors** are written like `"#22662f"`, in quotes. Any color picker gives you this code
+- **Is it easy to read?** Run `ruby tools/check_contrast.rb`. It names any color that is too light or too dark
+- **Change a theme:** edit its file
+- **Remove a theme:** delete its file. Visitors who used it get the default one
+- **Change the default:** edit `default_theme` in `_config.yml`. `dark_theme` is for new visitors whose device is in dark mode, and `print_theme` is for printing. Before you delete a theme, check that none of the three uses it
+- **Add a font:** put its `.woff2` file in `assets/fonts/` and add it to `_data/fonts.yml`. Check that its license allows use on websites
+
+## 💻 See changes on your computer first (optional)
+
+You need [Ruby](https://jekyllrb.com/docs/installation/) 3.1 or newer and Git.
 
 ```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+git clone https://github.com/ffronok/ffronok.github.io.git
+cd ffronok.github.io
+bundle install
+bundle exec jekyll serve
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+Then open <http://localhost:4000>. Most changes show after you reload the page. After changing `_config.yml`, stop with Ctrl+C and start again.
 
-## Prerequisites
+## 🚫 Don't delete these
 
-Follow the instructions in the [Jekyll Docs](https://jekyllrb.com/docs/installation/) to complete the installation of the basic environment. [Git](https://git-scm.com/) also needs to be installed.
+| File | Why |
+|---|---|
+| `CNAME` | Connects the site to www.ffronok.dev |
+| `sw.min.js` | Clears old copies of the previous site from visitors' browsers |
+| `_includes/comment.html` | Connects each article to its comments |
+| `.github/workflows/jekyll.yml` | Publishes the site |
 
-## Installation
+## 📁 Where things are
 
-Sign in to GitHub and [**use this template**][use-template] to generate a brand new repository and name it `USERNAME.github.io`, where `USERNAME` represents your GitHub username.
+| Folder | What's inside |
+|---|---|
+| `_data/` | Content you change often: CV, links, menu, themes |
+| `_posts/` | Articles |
+| `_pages/` | Blog, CV, About and Contact |
+| `_layouts/`, `_includes/` | How pages are put together |
+| `_plugins/` | Contents lists and clickable pictures in articles |
+| `assets/` | Styles, fonts, pictures and the command box script |
+| `tools/` | The theme check |
 
-Then clone it to your local machine and run:
+## 📜 License
 
-```
-$ bundle
-```
-
-## Usage
-
-Please see the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy#documentation).
-
-## License
-
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[use-template]: https://github.com/cotes2020/chirpy-starter/generate
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+The code is under the [MIT License](LICENSE). Each font's license is in `assets/fonts/`.
