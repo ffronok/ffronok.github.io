@@ -1,5 +1,5 @@
 ---
-title: I rebuilt my website from my phone, just by talking to Claude
+title: How I rebuilt my website from my phone, just by talking to Claude
 description: About 40 short messages, 55 minutes of work by Claude and no computer.
 date: 2026-12-24 19:00:00 +0100
 categories: [portfolio]
