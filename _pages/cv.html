@@ -17,7 +17,7 @@ layout: default
   <section class="window cv-jobs">
     <h2>Experience</h2>
     {%- for job in cv.jobs %}
-    <article>
+    <article id="job-{{ forloop.index }}">
       <h3>{{ job.role }}, {{ job.company }}</h3>
       <p class="meta">{{ job.dates }}</p>
       {%- for project in job.projects %}
@@ -47,7 +47,7 @@ layout: default
         {%- endfor %}
       </dl>
     </section>
-    <section class="window">
+    <section class="window" id="skills">
       <h2>Skills</h2>
       <dl>
         {%- for skill in cv.skills %}
@@ -55,7 +55,7 @@ layout: default
         {%- endfor %}
       </dl>
     </section>
-    <section class="window">
+    <section class="window" id="education">
       <h2>Education</h2>
       <dl>
         {%- for item in cv.education %}

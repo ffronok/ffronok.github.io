@@ -72,6 +72,7 @@
 [data-style="terminal"] .chips button { border-radius: 0; font-family: var(--body-font); }
 [data-style="desktop"] .command { --screen: #000; --screen-text: #fff; --screen-prompt: #c6c6c6; --screen-command: #ffff8a; }
 [data-style="desktop"] .screen { border: 2px solid; border-color: #555 #fff #fff #555; }
+[data-style="desktop"] .blog-search input { background: #fff; color: #000; border: 2px solid; border-color: #555 #fff #fff #555; }
 [data-style="desktop"] .chips button { border-radius: 0; font-family: var(--body-font); }
 
 /* Home */

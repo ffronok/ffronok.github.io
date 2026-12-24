@@ -73,7 +73,10 @@ noscript .window { margin-top: 56px; }
 .screen form { display: flex; align-items: center; gap: 10px; }
 .screen label { flex: none; font-size: .92rem; }
 .screen input { flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; color: inherit; border: 0; caret-color: var(--screen-prompt); font: inherit; font-size: max(16px, .92rem); }
+.screen input::placeholder { color: inherit; opacity: .7; }
 .screen input:focus { outline: 0; }
+.screen .result { display: flex; gap: 14px; }
+.screen .kind { flex: 0 0 7ch; color: var(--screen-prompt); }
 .screen:has(input:focus) { outline: 3px solid var(--accent); outline-offset: 3px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .chips button { min-height: 44px; padding: 6px 16px; background: var(--background); color: var(--accent); border: 1px solid var(--accent); border-radius: 99px; font: .92rem var(--code-font); cursor: pointer; }
@@ -81,7 +84,13 @@ noscript .window { margin-top: 56px; }
 .hidden { position: absolute; clip-path: inset(50%); }
 
 /* Lists of articles and topics */
+.blog-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 20px; }
+.blog-search label { font-weight: 600; }
+.blog-search input { flex: 1 1 10rem; max-width: 20rem; min-height: 44px; min-width: 0; padding: 4px 12px; background: var(--background); color: var(--text); border: 1px solid var(--muted); border-radius: var(--corners); font: inherit; font-size: max(16px, 1rem); }
+.blog-search .meta { flex: 0 0 100%; margin: 0; }
+.blog-search .meta:empty { display: none; }
 .post-list { margin-top: 20px; }
+.post-list [hidden] { display: none; }
 .post-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); }
 .post-list a { color: var(--text); font-weight: 600; text-decoration: none; }
 .post-list a:hover { color: var(--accent); text-decoration: underline; }

@@ -7,5 +7,12 @@ redirect_from: /archives/
 <section class="window" data-title="Blog">
 <h1>Blog</h1>
 <p class="lead">Notes on building software.</p>
+<form class="blog-search needs-js" id="blog-search" role="search">
+  <label for="blog-search-text">Search articles</label>
+  <input id="blog-search-text" type="search" maxlength="80" autocomplete="off" enterkeyhint="search">
+  <p class="meta" role="status"></p>
+</form>
 {% include post-list.html posts=site.posts summaries=true %}
 </section>
+<script src="{{ '/assets/js/search.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/assets/search.json' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/blog-search.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
