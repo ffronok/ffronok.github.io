@@ -17,7 +17,7 @@ My personal site, built with [Jekyll](https://jekyllrb.com/) and hosted on GitHu
 | 📝 Change the About text | `_pages/about.md` |
 | 🔍 Change the text shown in search results | `description` in `_config.yml`, or at the top of a page |
 
-The command box on Home updates itself from the same files.
+The box on Home and the search update themselves from the same files. The search finds words in articles, the CV and trips, so there is nothing to set up for a new one.
 
 ## 🚀 How to publish a change
 

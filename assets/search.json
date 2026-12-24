@@ -1,0 +1,26 @@
+---
+# What the search can find: articles, the CV and trips. It updates itself, so there is nothing to change here.
+# "title" counts most, then "topics", then "text"
+---
+{%- assign cv = site.data.cv -%}
+[
+{%- for post in site.posts %}
+{ "kind": "Article", "title": {{ post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "topics": {{ post.tags | join: " " | append: " " | append: post.description | jsonify }}, "text": {{ post.content | strip_html | normalize_whitespace | jsonify }} },
+{%- endfor %}
+{%- for job in cv.jobs %}
+{%- assign number = forloop.index %}
+{%- for project in job.projects %}
+{ "kind": "CV", "title": {{ project.name | default: job.role | append: ", " | append: job.company | jsonify }}, "url": {{ "/cv/#job-" | append: number | relative_url | jsonify }}, "topics": {{ project.tools | default: "" | append: " " | append: job.role | jsonify }}, "text": {{ project.points | join: " " | jsonify }} },
+{%- endfor %}
+{%- endfor %}
+{%- for skill in cv.skills %}
+{ "kind": "CV", "title": {{ "Skills: " | append: skill.group | jsonify }}, "url": {{ "/cv/#skills" | relative_url | jsonify }}, "topics": {{ skill.items | jsonify }} },
+{%- endfor %}
+{%- for degree in cv.education %}
+{ "kind": "CV", "title": {{ degree.degree | jsonify }}, "url": {{ "/cv/#education" | relative_url | jsonify }}, "topics": {{ "education degree " | append: degree.school | jsonify }} },
+{%- endfor %}
+{%- for trip in site.data.travel %}
+{ "kind": "Trip", "title": {{ trip.city | append: ", " | append: trip.country_name | append: ", " | append: trip.year | jsonify }}, "url": {{ "/travel/" | relative_url | jsonify }}, "topics": "travel", "text": {{ trip.text | default: "" | jsonify }} },
+{%- endfor %}
+null
+]

@@ -1,4 +1,4 @@
-// The command box on Home. Nothing typed here leaves the visitor's browser,
+// The box on Home: commands first, then the search (search.js). Nothing typed here leaves the visitor's browser,
 // and it is only ever shown as text (textContent), never as HTML.
 (function () {
   const box = document.getElementById('command-box');
@@ -83,6 +83,7 @@
   commands.set('help', () => {
     choices([...commands.keys()].filter(name => name !== 'help').map(name => button(name)));
     line('To change the look, try ', button('theme dark'), '.');
+    line('To search, type any word, such as ', button('java'), '.');
   });
 
   function changeTheme(theme) {
@@ -103,18 +104,8 @@
     }) : [];
   }
 
-  // How many letters must change to turn one word into the other
-  function distance(a, b) {
-    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) {
-      const next = [i];
-      for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]));
-      row = next;
-    }
-    return row[b.length];
-  }
   function closest(word, options) {
-    const [best] = options.map(o => [distance(word, o), o]).sort((a, b) => a[0] - b[0]);
+    const [best] = options.map(o => [window.siteSearch.distance(word, o), o]).sort((a, b) => a[0] - b[0]);
     return best && best[0] <= Math.max(1, Math.floor(word.length / 2)) && best[0] <= 3 ? best[1] : null;
   }
 
@@ -139,14 +130,41 @@
     if (first === 'surprise') commands.get('surprise me')();
     else if (commands.has(whole)) commands.get(whole)('');
     else if (rest.length && first === 'theme') commands.get('theme')(rest.join(' '));
-    else {
-      const guess = closest(first, [...commands.keys()].map(name => name.split(' ')[0]));
-      const full = guess === 'surprise' ? 'surprise me' : guess;
-      const extra = rest.length && guess === 'theme' ? ' ' + rest.join(' ') : '';
-      if (guess) line('Did you mean ', button(full + extra), '?');
-      else line('I don’t know “' + typed + '”. Try ', button('help'), '.');
-    }
+    else search(typed, answer);
     log.scrollTop = log.scrollHeight;
+  }
+
+  // Not a command, so look for it. A clear result wins over a guess at a command, and that wins over a corrected typo
+  async function search(typed, place) {
+    let found;
+    try {
+      found = await window.siteSearch.find(typed);
+    } catch {
+      found = null;
+    }
+    answer = place; // other commands may have run in the meantime
+
+    const [first, ...rest] = typed.toLowerCase().split(' ');
+    const guess = closest(first, [...commands.keys()].map(name => name.split(' ')[0]));
+    if (found && found.complete && !found.corrected) showResults(found);
+    else if (guess) {
+      const extra = rest.length && guess === 'theme' ? ' ' + rest.join(' ') : '';
+      line('Did you mean ', button((guess === 'surprise' ? 'surprise me' : guess) + extra), '?');
+    } else if (found && found.results.length) showResults(found);
+    else if (found) line('I couldn’t find “' + typed + '”. Try another word or ', button('help'), '.');
+    else line('The search isn’t available right now. Try ', button('help'), '.');
+    // A long answer starts at the top, where the best result is
+    log.scrollTop += place.getBoundingClientRect().top - log.getBoundingClientRect().top;
+  }
+
+  function showResults({ results, corrected }) {
+    const shown = 5;
+    if (corrected) line('Showing results for “' + corrected + '”:');
+    for (const { kind, title, url } of results.slice(0, shown)) {
+      line(element('span', kind, { className: 'kind' }), ' ', link(title, url));
+      answer.lastChild.className = 'result';
+    }
+    if (results.length > shown) line('And ' + (results.length - shown) + ' more. Add a word to find fewer.');
   }
 
   /* ---------- Typing and tapping ---------- */
@@ -199,6 +217,8 @@
     if (pressed) run(pressed.dataset.command);
     else if (event.target.closest('.screen') && !event.target.closest('a') && !String(getSelection())) input.focus({ preventScroll: true });
   });
+
+  input.addEventListener('focus', () => window.siteSearch.load().catch(() => {}), { once: true });
 
   run('help');
 })();
