@@ -24,7 +24,7 @@ layout: default
   <div class="travel-home">
     {% include travel-map.html small=true %}
     <div>
-      <p class="meta">Latest trip</p>
+      <p class="meta">A recent trip</p>
       <h3>{{ latest.city | escape }}, {{ latest.country_name | escape }}</h3>
       <p class="meta">{{ latest.year }}{% if latest.draft %} (draft){% endif %}</p>
       <p><a href="{{ '/travel/' | relative_url }}">See all trips</a></p>
